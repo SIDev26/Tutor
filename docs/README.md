@@ -1,6 +1,6 @@
 # Team hub
 
-This repository is the shared place for a small founding team. Each person may use a different assistant (Grok in Cursor, Claude / Claude Code, ChatGPT / Codex). Work arrives as a branch and a pull request. Jamie ([@SIDev26](https://github.com/SIDev26)) reviews it before it reaches `main`.
+This repository is the shared place for a small founding team. Each person may use a different assistant (Grok in Cursor, Claude / Claude Code, ChatGPT / Codex). Work arrives as a branch and a pull request. Jamie ([@SIDev26](https://github.com/SIDev26)) reviews it before it reaches `main`. Lovable stays on its own prototyping lane. See [TEAM_ONBOARDING.md](TEAM_ONBOARDING.md).
 
 `main` currently holds this hub. The two apps live on open pull requests that both target `main` and do not contain each other.
 
@@ -16,7 +16,7 @@ This repository is the shared place for a small founding team. Each person may u
 | [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | Who it is for, what it does, and which parts are still a proposal. |
 | [DECISIONS.md](DECISIONS.md) | Decisions we have already made, with the date and the reason. |
 | [TASKS.md](TASKS.md) | Now / Next / Later, with an owner. |
-| [TEAM_ONBOARDING.md](TEAM_ONBOARDING.md) | How to join the repo and connect an assistant. |
+| [TEAM_ONBOARDING.md](TEAM_ONBOARDING.md) | How to join the repo, connect an assistant, and use the Lovable lane. |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Branch, pull request, and assistant rules. |
 | [../AGENTS.md](../AGENTS.md) | The same rules, loaded automatically by assistants. |
 
