@@ -2,7 +2,7 @@
 
 Plain steps for a teammate. Jamie ([@SIDev26](https://github.com/SIDev26)) owns the GitHub repo [SIDev26/Tutor](https://github.com/SIDev26/Tutor). It is a public repository on a personal account, not a GitHub organization.
 
-You can use Cursor (Grok), Claude, or ChatGPT. The git rules are the same either way: branch, open a pull request, and wait for Jamie’s review. [CONTRIBUTING.md](../CONTRIBUTING.md) is the short version of those rules.
+You can use Cursor (Grok), Claude, or ChatGPT. The git rules are the same either way: branch, open a pull request, and wait for Jamie’s review. [CONTRIBUTING.md](../CONTRIBUTING.md) is the short version of those rules. Lovable is a separate lane. See [Lovable lane](#lovable-lane).
 
 ## 1. Accept the GitHub invite
 
@@ -30,7 +30,7 @@ Start new work from an up-to-date `main` unless Jamie asks you to continue one o
 
 ## 3. Connect the assistant you use
 
-Connect only your own account. Grant this repository, not every repo you own, when the screen lets you choose. Do not paste tokens, API keys, or passwords into the repo or into a pull request.
+Connect only your own account. Grant this repository, not every repo you own, when the screen lets you choose. Do not paste tokens, API keys, or passwords into the repo or into a pull request. Lovable does not connect to this repository. See [Lovable lane](#lovable-lane).
 
 ### Cursor (Grok)
 
@@ -57,6 +57,16 @@ These are also two different connections.
 **Edit and open pull requests with Codex.** In ChatGPT, open Codex and connect GitHub. GitHub asks you to install the ChatGPT Codex Connector and to pick repositories. Limit it to `SIDev26/Tutor` if you can. Codex cloud tasks can then work on a branch and open a pull request. A pull request comment `@codex review` asks Codex to review, after code review is turned on for the repo. OpenAI’s current write-up is [Review GitHub pull requests with Codex](https://learn.chatgpt.com/docs/third-party/github). Public pages list that review on ChatGPT Plus, Pro, Business, Enterprise, and Edu. Menu names differ between the current Codex settings and the older Codex Cloud environments screen. If a control is missing, follow the OpenAI page above rather than guessing.
 
 Codex reads [AGENTS.md](../AGENTS.md).
+
+## Lovable lane
+
+Lovable is its own prototyping lane. Do not connect it to [SIDev26/Tutor](https://github.com/SIDev26/Tutor). If you have Lovable student credits, keep using Lovable to prototype.
+
+Prototype in Lovable. Point Lovable’s GitHub sync at a separate repository under the SIDev26 account. A name like `SIDev26/Tutor-prototype` is an example only. That repository does not exist yet.
+
+When a screen or feature actually works, someone brings it into this repo with a normal pull request. Follow [4. Open a pull request](#4-open-a-pull-request). Do not merge Lovable output straight onto `main`.
+
+Lovable creates its own GitHub repository rather than attaching to one that already exists. It saves straight to that repository’s `main` branch, with no pull request. One bad prompt could overwrite teammates’ work.
 
 ## 4. Open a pull request
 
