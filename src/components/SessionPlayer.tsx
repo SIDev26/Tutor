@@ -158,7 +158,7 @@ export function SessionPlayer() {
           </p>
           <h1 className="font-serif text-3xl">{data.skillTitle}</h1>
         </div>
-        <p className="rounded-full bg-white px-3 py-2 text-lg tabular-nums" aria-live="polite">
+        <p className="timer text-lg" aria-live="polite">
           {remaining === null ? "" : clock(remaining)}
         </p>
       </div>

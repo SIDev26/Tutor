@@ -18,7 +18,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
   return (
     <main className="max-w-3xl">
       <Link className="no-print text-sm text-[var(--muted)]" href={`/parent/children/${id}`}>Back to {report.child.nickname}</Link>
-      <p className="mt-3 text-sm uppercase tracking-wide text-[var(--pine)]">Last 7 days</p>
+      <p className="eyebrow mt-3">Last 7 days</p>
       <h1 className="mt-1 font-serif text-4xl">Weekly note</h1>
       <article className="card mt-4 p-6">
         <p className="text-xl leading-relaxed">{report.report.headline}</p>

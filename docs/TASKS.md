@@ -8,6 +8,7 @@ Update this file in the same pull request that starts or finishes the work.
 
 | Task | Notes | Owner |
 | --- | --- | --- |
+| Review the Beacon visual restyle. | Landing, sign-in, create account, and the parent and child screens use the shared tokens from 2026-12-04. Product behavior is unchanged. | Jamie |
 | Review the team-hub pull request and start using it as the source of truth. | Docs, contributing rules, assistant entry points, pull request template, code owners. | Jamie |
 | Review Beacon Math ([#1](https://github.com/SIDev26/Tutor/pull/1)) and the K-5 Tutor demo ([#2](https://github.com/SIDev26/Tutor/pull/2)). | Both target `main` and do not contain each other. Merge order is a decision. | Jamie |
 | Choose the product name, or explicitly keep working names for now. | SnugMath is the top pick. See [DECISIONS.md](DECISIONS.md). | Jamie |

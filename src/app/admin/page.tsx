@@ -22,9 +22,17 @@ export default async function AdminPage() {
   });
 
   return (
-    <main className="shell py-8">
-      <a className="brand" href="/admin"><span className="mark" aria-hidden="true" /> Beacon admin</a>
-      <h1 className="mt-6 font-serif text-4xl">Pilot snapshot</h1>
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="/admin">Beacon admin</a>
+          <form method="post" action="/api/auth/logout">
+            <button className="btn-quiet" type="submit">Sign out</button>
+          </form>
+        </div>
+      </header>
+      <main className="shell page-main">
+      <h1 className="font-serif text-4xl">Pilot snapshot</h1>
       <p className="mt-2 text-[var(--muted)]">Counts only. This view does not open a child session or export a portfolio.</p>
       <dl className="mt-6 grid gap-3 sm:grid-cols-4">
         {[
@@ -54,9 +62,7 @@ export default async function AdminPage() {
           </article>
         ))}
       </div>
-      <form className="mt-6" method="post" action="/api/auth/logout">
-        <button className="btn-quiet" type="submit">Sign out</button>
-      </form>
-    </main>
+      </main>
+    </>
   );
 }
