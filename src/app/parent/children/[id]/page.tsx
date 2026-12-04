@@ -36,7 +36,7 @@ export default async function ChildPage({
     <main className="grid gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm uppercase tracking-wide text-[var(--pine)]">Grade {child.grade}</p>
+          <p className="eyebrow">Grade {child.grade}</p>
           <h1 className="font-serif text-5xl">{child.nickname}</h1>
         </div>
         <div className="no-print flex flex-wrap gap-2">
@@ -80,10 +80,10 @@ export default async function ChildPage({
             {approved ? (
               <form method="post" action={`/api/children/${id}/sessions`}>
                 <input type="hidden" name="kind" value="PRACTICE" />
-                <button className="btn-clay" type="submit">Start practice</button>
+                <button className="btn" type="submit">Start practice</button>
               </form>
             ) : (
-              <Link className="btn-clay" href={`/parent/children/${id}/plan`}>Approve a plan first</Link>
+              <Link className="btn" href={`/parent/children/${id}/plan`}>Approve a plan first</Link>
             )}
           </div>
           <p className="mt-3 text-sm text-[var(--muted)]">
@@ -169,7 +169,7 @@ export default async function ChildPage({
             <span>Type {child.nickname} to confirm</span>
             <input name="confirm" autoComplete="off" />
           </label>
-          <button className="btn-clay" type="submit">Delete child record</button>
+          <button className="btn-danger" type="submit">Delete child record</button>
         </form>
       </section>
     </main>

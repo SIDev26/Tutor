@@ -5,19 +5,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#f3ecdf",
-        card: "#fffaf2",
-        ink: "#1d2430",
-        pine: "#1f5c45",
-        clay: "#c45c32",
-        gold: "#e2a423",
+        paper: "#fefdfc",
+        card: "#ffffff",
+        ink: "#1c222b",
+        primary: "#1c59e4",
+        pine: "#1d8042",
+        clay: "#b42318",
+        gold: "#ffd22e",
       },
       fontFamily: {
-        sans: ['"Avenir Next"', "Nunito", "Segoe UI", "sans-serif"],
-        serif: ['"Iowan Old Style"', "Palatino", "Georgia", "serif"],
+        sans: ['"DM Sans"', "sans-serif"],
+        // Heading face. Palatino is retired; existing `font-serif` classes use this stack.
+        serif: ['"Bricolage Grotesque"', "sans-serif"],
+        display: ['"Bricolage Grotesque"', "sans-serif"],
       },
-      boxShadow: {
-        card: "0 12px 32px rgba(70, 46, 12, 0.06)",
+      borderRadius: {
+        beacon: "8px",
       },
     },
   },
