@@ -67,9 +67,17 @@ export default function HomePage() {
             </p>
             <div className="hero-actions">
               <Link className="btn" href="/demo">
-                Try the example <Arrow />
+                Try the demo <Arrow />
               </Link>
               <Link className="btn-quiet" href="/register">Create a parent account</Link>
+            </div>
+            <p className="hero-copy" style={{ marginTop: 14, marginBottom: 0 }}>
+              No account. The demo is Leo, grade 4, and it is labeled example data.
+            </p>
+            <div className="hero-demo-links">
+              <Link href="/demo#practice">Themed practice</Link>
+              <Link href="/demo#progress">Progress comparison</Link>
+              <Link href="/demo#portfolio">Portfolio and weekly note</Link>
             </div>
           </div>
         </section>

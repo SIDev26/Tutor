@@ -522,6 +522,33 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: #fff;
 }
 .site-footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+.demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.demo-tabs button {
+  min-height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.demo-tabs button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.compare { background: #fff; border: 1.5px solid var(--line); border-radius: 22px; padding: 22px; margin-top: 16px; }
+.compare-head, .compare-row-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.compare h2, .compare h3 { margin: 16px 0 8px; }
+.compare-kicker { margin: 0; color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.compare-note { background: var(--calm); color: #1d6b5b; border-radius: 12px; padding: 12px 14px; margin: 12px 0 0; }
+.compare-row { margin: 12px 0; }
+.compare-row p, .compare-missing { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.compare-track { height: 12px; border-radius: 6px; background: #eef1f5; border: 1.5px solid var(--line); overflow: hidden; }
+.compare-track > div { height: 100%; }
+.compare-track .leaf { background: var(--leaf); }
+.compare-track .amber { background: var(--amber); }
+.compare-track .blue { background: var(--primary); }
+.compare-select { display: grid; gap: 6px; max-width: 280px; font-weight: 700; }
+.compare-select select { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--line); padding: 0 12px; background: #fff; }
+.hero-demo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.hero-demo-links a { font-weight: 700; }
 .site-footer p { margin: 0 0 4px; }
 .demo-hub h1 { font-size: 48px; margin: 12px 0 0; }
 .demo-hub .lede { max-width: 40rem; color: var(--muted); }

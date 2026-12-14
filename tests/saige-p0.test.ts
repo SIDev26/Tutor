@@ -2,6 +2,8 @@ import { readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 import { answersMatch } from "../src/saige/answers";
+import { gradeMasteryView } from "../src/saige/comparison";
+import { PUBLIC_FIGURES } from "../src/saige/publicBenchmarks";
 import { BENCHMARKS, K1_PROBE, benchmarksForGrade } from "../src/saige/benchmarks";
 import { k1GapFound, nextDiagnosticItem } from "../src/saige/diagnostic";
 import { templateCount } from "../src/saige/items";
@@ -112,6 +114,32 @@ function walk(dir: string): string[] {
   });
 }
 
+describe("published comparison figures", () => {
+  it("stores a source and a year for every figure", () => {
+    expect(PUBLIC_FIGURES.length).toBeGreaterThan(0);
+    for (const figure of PUBLIC_FIGURES) {
+      expect(figure.sourceUrl.startsWith("https://")).toBe(true);
+      expect(figure.year.length).toBeGreaterThan(3);
+      expect(figure.sourceName.length).toBeGreaterThan(3);
+      if (figure.percent !== null) {
+        expect(figure.percent).toBeGreaterThanOrEqual(0);
+        expect(figure.percent).toBeLessThanOrEqual(100);
+      }
+    }
+    const grade4Proficient = PUBLIC_FIGURES.find((figure) => figure.id === "naep-g4-proficient");
+    expect(grade4Proficient?.percent).toBe(39);
+    expect(grade4Proficient?.year).toBe("2024");
+  });
+
+  it("counts Leo's example mastery against the grade 4 map without calling it a test score", () => {
+    const view = gradeMasteryView({ grade: 4, mastered: 14, today: new Date("2026-12-14T12:00:00Z") });
+    expect(view.total).toBe(39);
+    expect(view.mastered).toBe(14);
+    expect(view.expected).toBeGreaterThan(0);
+    expect(view.expected).toBeLessThan(39);
+  });
+});
+
 describe("child safety checks", () => {
   const files = [
     ...walk("src/components/saige"),
@@ -123,6 +151,14 @@ describe("child safety checks", () => {
     const banned = /#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i;
     for (const file of files) {
       expect(readFileSync(file, "utf8")).not.toMatch(banned);
+    }
+  });
+
+  it("does not show the comparison tracker on child practice routes", () => {
+    const childFiles = [...walk("src/app/child"), "src/app/demo/practice/page.tsx", "src/components/saige/Player.tsx"];
+    for (const file of childFiles) {
+      const source = readFileSync(file, "utf8");
+      expect(source).not.toMatch(/ComparisonTracker|publicBenchmarks|NAEP|FAST Mathematics/);
     }
   });
 

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ComparisonTracker } from "@/components/saige/ComparisonTracker";
 import { TrustBanner } from "@/components/TrustBanner";
 import { themeFor } from "@/lib/interest";
+import { BENCHMARK_BY_CODE } from "@/saige/benchmarks";
 import { prisma } from "@/server/db";
 import { readParent } from "@/server/auth";
 export const dynamic = "force-dynamic";
@@ -16,7 +18,7 @@ export default async function HouseholdPage({
   const params = await searchParams;
   const children = await prisma.child.findMany({
     where: { parentId: parent.sub },
-    include: { states: true, alerts: { where: { readAt: null } } },
+    include: { states: true, alerts: { where: { readAt: null } }, saigeProgress: true },
     orderBy: { createdAt: "asc" },
   });
 
@@ -60,6 +62,20 @@ export default async function HouseholdPage({
           })}
         </div>
       )}
+      {children.map((child) => {
+        const mastered = child.saigeProgress.filter((row) => {
+          const skill = BENCHMARK_BY_CODE.get(row.skillCode);
+          return row.state === "MASTERED" && skill?.grade === child.grade;
+        }).length;
+        return (
+          <ComparisonTracker
+            key={`${child.id}-compare`}
+            childName={child.nickname}
+            grade={child.grade}
+            mastered={mastered}
+          />
+        );
+      })}
       <p className="mt-8 text-sm text-[var(--muted)]">
         Saige keeps this record on your account. It is not sent to an analytics service.
       </p>
