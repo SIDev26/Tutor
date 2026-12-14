@@ -31,3 +31,12 @@ export function gradeMasteryView(input: { grade: number; mastered: number; today
 
 export const HONESTY_NOTE =
   "Home-education students do not take these tests. Saige compares this child's grade-level mastery with the share of students meeting grade level in each group. It is not a test score or a percentile.";
+
+export const NAEP_GRADE_NOTE =
+  "NCES states that NAEP Proficient does not signify meeting grade-level expectations.";
+
+export function paceLabel(mastered: number, expected: number): { text: string; tone: "leaf" | "blue" | "amber" } {
+  if (mastered >= expected) return { text: "On track", tone: "leaf" };
+  if (expected - mastered <= 2) return { text: "Close", tone: "blue" };
+  return { text: "Building", tone: "amber" };
+}

@@ -18,8 +18,8 @@ export async function POST(request: Request) {
   if (!nickname.success || !grade.success || !interest.success || !minutes.success) {
     return reply(
       request,
-      "/parent/children/new?error=Use+a+first+name+or+nickname,+grade+2,+3,+or+4,+and+a+session+length.",
-      { error: "Use a first name or nickname, grade 2, 3, or 4, and a session length." },
+      "/parent/children/new?error=Use+a+first+name+or+nickname,+grade+2+through+5,+and+a+session+length.",
+      { error: "Use a first name or nickname, grade 2 through 5, and a session length." },
       400,
     );
   }
@@ -32,5 +32,7 @@ export async function POST(request: Request) {
       dailyMinutes: minutes.data,
     },
   });
-  return reply(request, `/parent/children/${child.id}`, { ok: true, childId: child.id });
+  const next = asString(body.next);
+  const destination = next === "placement" ? `/parent/children/${child.id}?next=placement` : `/parent/children/${child.id}`;
+  return reply(request, destination, { ok: true, childId: child.id });
 }

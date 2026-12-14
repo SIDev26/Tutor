@@ -141,12 +141,16 @@ for (const row of DISTRICT_ROWS) {
     sourceName:
       row.district === "Broward"
         ? `${row.district} grade ${row.grade} in the Broward County June 27, 2026 appendix to the FLDOE release`
-        : `${row.district} grade ${row.grade} in the Palm Beach County FY26 summary of the FLDOE PM3 release`,
+        : row.district === "Miami-Dade"
+          ? `${row.district} grade ${row.grade} in a secondary summary of the FLDOE release (Palm Beach County FY26 table)`
+          : `${row.district} grade ${row.grade} in the Palm Beach County FY26 summary of the FLDOE PM3 release`,
     sourceUrl: row.sourceUrl,
     note:
-      row.grade === 4
-        ? "Grade 4 math is not directly comparable across districts when acceleration practices differ. Palm Beach states that in its FY26 summary."
-        : "PM3 percent at Level 3 or above for this grade.",
+      row.district === "Miami-Dade"
+        ? "Secondary summary of the FLDOE 2025-26 PM3 release. The official grade-level district workbook on fldoe.org could not be downloaded for this build."
+        : row.grade === 4
+          ? "Grade 4 math is not directly comparable across districts when acceleration practices differ. Palm Beach states that in its FY26 summary."
+          : "PM3 percent at Level 3 or above for this grade.",
   });
 }
 

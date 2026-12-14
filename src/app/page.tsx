@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { HeroActions } from "@/components/saige/HeroActions";
+import { DemoShowcase } from "@/components/saige/DemoShowcase";
 import { PublicHeader } from "@/components/PublicHeader";
 import { StepMark } from "@/components/StepMark";
 import { ThemeArt } from "@/components/ThemeArt";
 import { TrustBanner } from "@/components/TrustBanner";
 import { THEMES, type InterestId } from "@/lib/interest";
+import { heroVariant } from "@/saige/hero";
 
 const steps = [
   {
@@ -14,7 +17,7 @@ const steps = [
   {
     n: "02",
     title: "A short placement",
-    text: "About ten questions on a Common Core map for grades 2–4. Practice waits until you approve the plan.",
+    text: "A free placement check on the Florida B.E.S.T. map for grades 2–5. It finds the starting point.",
   },
   {
     n: "03",
@@ -47,6 +50,7 @@ const prices = [
 ] as const;
 
 export default function HomePage() {
+  const variant = heroVariant({ env: process.env.NEXT_PUBLIC_HERO_VARIANT });
   return (
     <>
       <PublicHeader />
@@ -65,20 +69,34 @@ export default function HomePage() {
               in calm 10–20 minute sessions, and keeps a record. This build covers Florida B.E.S.T.
               benchmarks for grades 2–5. Full K–1 practice comes later. A short K–1 gap probe is in the placement check.
             </p>
-            <div className="hero-actions">
-              <Link className="btn" href="/demo">
-                Try the demo <Arrow />
-              </Link>
-              <Link className="btn-quiet" href="/register">Create a parent account</Link>
-            </div>
-            <p className="hero-copy" style={{ marginTop: 14, marginBottom: 0 }}>
-              No account. The demo is Leo, grade 4, and it is labeled example data.
-            </p>
-            <div className="hero-demo-links">
-              <Link href="/demo#practice">Themed practice</Link>
-              <Link href="/demo#progress">Progress comparison</Link>
-              <Link href="/demo#portfolio">Portfolio and weekly note</Link>
-            </div>
+            <HeroActions envVariant={variant} />
+            <DemoShowcase embedded />
+          </div>
+        </section>
+
+        <section className="shell" id="samples">
+          <div className="section-heading">
+            <h2>What you&apos;ll get</h2>
+            <p className="section-lede">Samples only. Each one is labeled example data.</p>
+          </div>
+          <div className="step-grid three">
+            <article className="card" style={{ padding: 18 }}>
+              <p className="example-pill">Example data</p>
+              <h3>Starting Point report</h3>
+              <p>Leo, grade 4. Secure so far: adding like fractions. Gap to close: multi-digit multiplication. First three skills: MA.4.FR.2.2, MA.4.NSO.2.2, MA.4.NSO.2.4. This is not a test score.</p>
+            </article>
+            <article className="card" style={{ padding: 18 }}>
+              <p className="example-pill">Example data</p>
+              <h3>Weekly Mastery Note</h3>
+              <p>Dec 7–Dec 13, 2026. 5 sessions, 48 problems, 1h 40m. Fractions mastered. Multiplication still building.</p>
+              <Link href="/demo/note">Open the example note</Link>
+            </article>
+            <article className="card" style={{ padding: 18 }}>
+              <p className="example-pill">Example data</p>
+              <h3>Portfolio PDF</h3>
+              <p>A Florida home-education portfolio summary. Print or save as PDF. It is a practice record, not an evaluation outcome.</p>
+              <Link href="/demo/note">Open the example portfolio</Link>
+            </article>
           </div>
         </section>
 
@@ -191,18 +209,9 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="shell">
           <p>Saige · Small steps. Real understanding.</p>
-          <p>Grades 2–4 practice map in this build. Example child: Leo, grade 4.</p>
+          <p>Florida B.E.S.T. benchmarks, grades 2–5. Example child: Leo, grade 4.</p>
         </div>
       </footer>
     </>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14" />
-      <path d="M13 6l6 6-6 6" />
-    </svg>
   );
 }

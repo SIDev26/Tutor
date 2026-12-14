@@ -20,7 +20,7 @@ Read [docs/README.md](docs/README.md) and then the product brief, the decision l
 - Update [docs/DECISIONS.md](docs/DECISIONS.md) and [docs/TASKS.md](docs/TASKS.md) in the same pull request when a decision or a task changes.
 - No secrets in commits or in the pull request. Do not add `.env` files. Do not invent API keys.
 - Do not change application code for a docs-only task.
-- Mark anything the code does not implement as **Inferred**. The proposed prices (Plus $24/month or $199/year, Mastery (ESA) $399, Microschool $120/seat) and bilingual English/Spanish are inferred. The grades 2–4 pilot, the placement check, mastery practice, and the parent dashboard are in the apps.
+- Mark anything the code does not implement as **Inferred**. The proposed prices (Plus $24/month or $199/year, Mastery (ESA) $399, Microschool $120/seat) and bilingual English/Spanish are inferred. The Next.js app covers Florida B.E.S.T. benchmarks for grades 2–5, plus the placement check, mastery practice, and the parent dashboard. The earlier grades 2–4 Common Core slice remains in leftover Beacon Math code and in `k5-tutor-demo/`, which is not the product.
 
 ## Product facts that are easy to get wrong
 

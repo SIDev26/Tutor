@@ -55,9 +55,17 @@ Public: landing, proposed pricing, Kids' Promise. Parent: household, placement, 
 
 The weekly note lists sessions, problems, time, skill states, and a plain-language insight. The portfolio is a practice record for home education, prints in black and white, and does not claim an evaluation outcome.
 
+### 6.1 On track for grade level
+
+The default parent view, on the household dashboard and in the demo, is "On track for grade level." It shows skills mastered versus the number expected by this point in the year. The expected number is Saige's pacing assumption: the share of August 10 through May 28 that has passed, applied to that grade's Florida B.E.S.T. benchmarks. It is not a published test figure. A pace label uses leaf, Royal Blue, or amber, never red. The view also shows growth since the starting point and the next three skills. If no starting point is stored, it says the placement check sets it. It does not invent one.
+
+National, Florida, and district figures sit behind a collapsed "See public benchmarks" control. They are context sentences, not bars beside the child. The panel is closed by default and is not on the demo's first view. Children do not see it. Each sentence keeps its source and year. NCES states that NAEP Proficient does not signify meeting grade-level expectations. Home-education students do not take these tests. The view is not a test score, a percentile, or a rank.
+
+Miami-Dade figures in this build come from a secondary summary of the FLDOE release (the Palm Beach County FY26 table) because the official grade-level district workbook could not be downloaded. Broward uses Broward's own appendix. Palm Beach uses Palm Beach's own summary. Other districts say data not available.
+
 ## 7. Engineering
 
-Next.js, Prisma, Postgres. Reviewed migration `20261214140000_saige_p0` only adds columns and tables. Legacy tables stay so the current production deployment is not rewritten. `vercel-build` no longer runs `prisma db push`. Preview deploys of this branch apply that migration. Production is not merged and is not retargeted.
+Next.js, Prisma, Postgres. Privacy-friendly events, with no child name, email, or id: `hero_click` (which call to action), `demo_start`, `demo_complete`, `placement_start`, `placement_complete`, `account_created`, `trial_start`, `benchmarks_opened`. They call Vercel Analytics when that script is present. `NEXT_PUBLIC_HERO_VARIANT` or `?hero=` selects `current`, `placement`, or `trial`. The default is `placement`. Reviewed migration `20261214140000_saige_p0` only adds columns and tables. Legacy tables stay so the current production deployment is not rewritten. `vercel-build` no longer runs `prisma db push`. Preview deploys of this branch apply that migration. Production is not merged and is not retargeted.
 
 ## 8. Not in this build
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { track } from "@/saige/analytics";
 import { CalmPanel } from "@/components/CalmPanel";
 import { StepMark } from "@/components/StepMark";
 import { ThemeArt } from "@/components/ThemeArt";
@@ -35,16 +36,17 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
   const [feedback, setFeedback] = useState<{ correct: boolean; hint: string; calm: boolean } | null>(null);
   const [hintStep, setHintStep] = useState(0);
   const [hintText, setHintText] = useState<string | null>(null);
-  const [done, setDone] = useState<{ minutes: number; answered: number; correct: number } | null>(null);
+  const [done, setDone] = useState<{ minutes: number; answered: number; correct: number; kind?: string } | null>(null);
   const [seed, setSeed] = useState(1);
   const [theme, setTheme] = useState<InterestId>("sports");
   const [misses, setMisses] = useState(0);
+  const reported = useRef(false);
 
   async function loadLive() {
     const response = await fetch("/api/saige/play", { cache: "no-store" });
     const json = await response.json();
     if (json.mode === "done") {
-      setDone({ minutes: json.minutes, answered: json.answered, correct: json.correct });
+      setDone({ minutes: json.minutes, answered: json.answered, correct: json.correct, kind: json.kind });
       setItem(null);
       return;
     }
@@ -83,6 +85,13 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
     setHintStep(0);
     setHintText(null);
   }
+
+  useEffect(() => {
+    if (!done || reported.current) return;
+    reported.current = true;
+    if (demo) track("demo_complete");
+    else if (done.kind === "DIAGNOSTIC") track("placement_complete");
+  }, [done, demo]);
 
   useEffect(() => {
     if (demo) loadDemo(1, "sports");

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { DOMAIN_LABEL, DOMAIN_ORDER } from "@/content/skills";
 import { confidencePercent, statusLabel } from "@/lib/labels";
+import { PlacementStartForm } from "@/components/saige/PlacementStartForm";
 import { themeFor } from "@/lib/interest";
 import { readParent } from "@/server/auth";
 import { childOverview, latestApprovedPlan } from "@/server/learning";
@@ -20,7 +21,7 @@ export default async function ChildPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; approved?: string }>;
+  searchParams: Promise<{ error?: string; approved?: string; next?: string }>;
 }) {
   const parent = await readParent();
   if (!parent) redirect("/login");
@@ -74,10 +75,7 @@ export default async function ChildPage({
               : `${week.minutes} minutes · ${week.answered} questions · ${accuracy}% correct`}
           </p>
           <div className="no-print mt-4 flex flex-wrap gap-2">
-            <form method="post" action={`/api/children/${id}/saige`}>
-              <input type="hidden" name="kind" value="DIAGNOSTIC" />
-              <button className="btn" type="submit">Start placement check</button>
-            </form>
+            <PlacementStartForm action={`/api/children/${id}/saige`} primary={query.next === "placement"} />
             <form method="post" action={`/api/children/${id}/saige`}>
               <input type="hidden" name="kind" value="DAILY" />
               <button className="btn" type="submit">Start today&apos;s session</button>

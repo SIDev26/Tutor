@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ComparisonTracker } from "@/components/saige/ComparisonTracker";
+import { TrackVisit } from "@/components/saige/TrackVisit";
 import { TrustBanner } from "@/components/TrustBanner";
 import { themeFor } from "@/lib/interest";
 import { BENCHMARK_BY_CODE } from "@/saige/benchmarks";
@@ -11,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function HouseholdPage({
   searchParams,
 }: {
-  searchParams: Promise<{ deleted?: string }>;
+  searchParams: Promise<{ deleted?: string; created?: string }>;
 }) {
   const parent = await readParent();
   if (!parent) redirect("/login");
@@ -24,6 +25,7 @@ export default async function HouseholdPage({
 
   return (
     <main>
+      {params.created === "1" ? <TrackVisit event="account_created" /> : null}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-serif text-4xl">Household</h1>
@@ -36,13 +38,14 @@ export default async function HouseholdPage({
       {children.length === 0 ? (
         <section className="card mt-6 p-6">
           <h2 className="font-serif text-2xl">No children yet</h2>
-          <p className="mt-2 text-[var(--muted)]">Add a nickname and grade 2, 3, or 4. Then start the diagnostic.</p>
+          <p className="mt-2 text-[var(--muted)]">Add a nickname and grade 2, 3, 4, or 5. Then start the placement check.</p>
         </section>
       ) : (
         <div className="mt-6 grid gap-4">
           {children.map((child) => {
-            const mastered = child.states.filter((state) => state.status === "MASTERED").length;
-            const progress = child.states.filter((state) => state.status === "IN_PROGRESS").length;
+            const gradeRows = child.saigeProgress.filter((row) => BENCHMARK_BY_CODE.get(row.skillCode)?.grade === child.grade);
+            const mastered = gradeRows.filter((row) => row.state === "MASTERED").length;
+            const progress = gradeRows.filter((row) => row.state !== "MASTERED" && row.state !== "NOT_STARTED").length;
             return (
               <article key={child.id} className="card flex flex-wrap items-center justify-between gap-4 p-5">
                 <div>
@@ -63,21 +66,21 @@ export default async function HouseholdPage({
         </div>
       )}
       {children.map((child) => {
-        const mastered = child.saigeProgress.filter((row) => {
+        const masteredCodes = child.saigeProgress.filter((row) => {
           const skill = BENCHMARK_BY_CODE.get(row.skillCode);
           return row.state === "MASTERED" && skill?.grade === child.grade;
-        }).length;
+        }).map((row) => row.skillCode);
         return (
           <ComparisonTracker
             key={`${child.id}-compare`}
             childName={child.nickname}
             grade={child.grade}
-            mastered={mastered}
+            masteredCodes={masteredCodes}
           />
         );
       })}
       <p className="mt-8 text-sm text-[var(--muted)]">
-        Saige keeps this record on your account. It is not sent to an analytics service.
+        Saige keeps this record on your account. Names, emails, and answers are not sent with analytics events.
       </p>
     </main>
   );

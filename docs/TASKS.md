@@ -8,7 +8,7 @@ Update this file in the same pull request that starts or finishes the work.
 
 | Task | Notes | Owner |
 | --- | --- | --- |
-| Review the Saige product pull request. | The Next.js app is Saige: landing, no-login example (Leo, grade 4), interest themes, Calm Mode, weekly note, Florida home-education portfolio print. Auth and Neon stay. `k5-tutor-demo/` is kept and is not the product. | Jamie |
+| Review the Saige product pull request. | The Next.js app is Saige: Florida B.E.S.T. grades 2–5, placement-check hero, no-login demo under the hero, on-track parent view, collapsed public benchmarks. Auth and Neon stay. `k5-tutor-demo/` is kept and is not the product. | Jamie |
 | Review the team-hub pull request and start using it as the source of truth. | Docs, contributing rules, assistant entry points, pull request template, code owners. | Jamie |
 | Turn on branch protection for `main`: pull request required, one approval. | Manual path, if the API cannot do it: Settings → Rules. See the hub pull request for the exact API result. | Jamie |
 
@@ -19,7 +19,7 @@ Update this file in the same pull request that starts or finishes the work.
 | Align any future checkout with the proposed tiers. | Landing page labels them proposed: free check, Plus $24 / month or $199 / year, Mastery (ESA) $399, Microschool $120 / seat. Nothing charges a card. | Jamie |
 | Replace `prisma db push` with a reviewed migration history. | Before any real family data. Beacon Math README. | Open |
 | Teacher pass on every child-facing explanation. | Beacon Math README. Required before a real pilot. | Open |
-| Widen the skill map past the grade 2–4 slice. | About twenty skills today (operations, base ten, fractions, a little measurement). K–5 coverage is inferred in the brief and is not built. | Open |
+| K–1 practice, after the grades 2–5 map. | Grades 2–5 Florida B.E.S.T. benchmarks are seeded. K–1 practice is later. P0 only runs the K–1 gap probe inside placement. | Open |
 | Email verification, password reset, and a deletion audit. | Beacon Math README. Deletion today removes the rows and does not write a log. | Open |
 | Install the Claude GitHub App and the ChatGPT Codex Connector on this repo, limited to the people who will use them. | Needs a repo admin. Steps in [TEAM_ONBOARDING.md](TEAM_ONBOARDING.md). Do this in its own pull request if it adds workflow files. No API keys in git. | Jamie |
 

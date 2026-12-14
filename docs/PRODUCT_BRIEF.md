@@ -2,7 +2,7 @@
 
 The product name is **Saige**. Tagline: “Small steps. Real understanding.” See [DECISIONS.md](DECISIONS.md).
 
-Saige is the Next.js app at the repository root: parent accounts, a diagnostic, mastery practice, a no-login example (Leo, grade 4), and a printable Florida home-education portfolio. `k5-tutor-demo/` is an earlier prototype kept in the repo. It is not the product. Sentences marked **Inferred** are a founding proposal. They are not implemented.
+Saige is the Next.js app at the repository root: parent accounts, a diagnostic, mastery practice, a no-login example (Leo, grade 4), and a printable Florida home-education portfolio. The current build covers Florida B.E.S.T. benchmarks for grades 2–5. The operational spec is [saige_product_spec_v1.md](saige_product_spec_v1.md). `k5-tutor-demo/` is an earlier prototype kept in the repo. It is not the product. Sentences marked **Inferred** are a founding proposal. They are not implemented. Paragraphs below that name Beacon Math or the K-5 Tutor demo describe those earlier builds, including the grades 2–4 Common Core slice.
 
 ## Problem
 

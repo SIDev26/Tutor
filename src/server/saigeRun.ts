@@ -73,7 +73,7 @@ type PublicItem = {
 
 export async function playState(childId: string): Promise<
   | PublicItem
-  | { mode: "done"; nickname: string; minutes: number; correct: number; answered: number; earned: string[] }
+  | { mode: "done"; nickname: string; minutes: number; correct: number; answered: number; earned: string[]; kind: string }
   | { mode: "map" }
 > {
   const session = await prisma.saigeSession.findFirst({
@@ -269,5 +269,6 @@ async function finish(sessionId: string) {
     correct: answered.filter((row) => row.correct).length,
     answered: answered.length,
     earned: earned.map((item) => item.skillCode),
+    kind: session.kind,
   };
 }

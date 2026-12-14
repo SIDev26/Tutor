@@ -28,6 +28,15 @@ export function levelFor(recentMisses: number, recentCorrect: number): Level {
   return "STANDARD";
 }
 
+export function nextSkills(grade: number, masteredCodes: string[], count = 3): Benchmark[] {
+  const done = new Set(masteredCodes);
+  return BENCHMARKS.filter((skill) => skill.phase === "P0" && skill.grade === grade && !done.has(skill.code)).slice(0, count);
+}
+
+export function exampleMasteredCodes(grade: number, count: number): string[] {
+  return BENCHMARKS.filter((skill) => skill.phase === "P0" && skill.grade === grade).slice(0, count).map((skill) => skill.code);
+}
+
 export function sessionSlots(minutes: number): { review: number; core: number; close: number } {
   const total = minutes <= 10 ? 6 : minutes <= 15 ? 8 : 10;
   const review = Math.max(1, Math.round(total * 0.2));

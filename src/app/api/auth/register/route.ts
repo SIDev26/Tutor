@@ -33,6 +33,8 @@ export async function POST(request: Request) {
     name: user.name,
     email: user.email,
   });
-  const response = reply(request, "/parent", { ok: true, redirect: "/parent" });
+  const next = asString(body.next);
+  const destination = next === "placement" ? "/parent/children/new?next=placement" : next === "trial" ? "/parent?created=1&trial=1" : "/parent?created=1";
+  const response = reply(request, destination, { ok: true, redirect: destination });
   return attachParentCookie(response, token);
 }

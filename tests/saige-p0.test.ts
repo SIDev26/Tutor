@@ -2,7 +2,8 @@ import { readFileSync, readdirSync, statSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 import { answersMatch } from "../src/saige/answers";
-import { gradeMasteryView } from "../src/saige/comparison";
+import { gradeMasteryView, paceLabel } from "../src/saige/comparison";
+import { heroVariant } from "../src/saige/hero";
 import { PUBLIC_FIGURES } from "../src/saige/publicBenchmarks";
 import { BENCHMARKS, K1_PROBE, benchmarksForGrade } from "../src/saige/benchmarks";
 import { k1GapFound, nextDiagnosticItem } from "../src/saige/diagnostic";
@@ -129,6 +130,19 @@ describe("published comparison figures", () => {
     const grade4Proficient = PUBLIC_FIGURES.find((figure) => figure.id === "naep-g4-proficient");
     expect(grade4Proficient?.percent).toBe(39);
     expect(grade4Proficient?.year).toBe("2024");
+    const miami = PUBLIC_FIGURES.filter((figure) => figure.district === "Miami-Dade" && figure.percent !== null);
+    expect(miami.length).toBeGreaterThan(0);
+    for (const figure of miami) {
+      expect(figure.sourceName.toLowerCase()).toContain("secondary summary");
+    }
+  });
+
+  it("defaults the hero to the placement check and keeps the pace label off red", () => {
+    expect(heroVariant()).toBe("placement");
+    expect(heroVariant({ search: "?hero=trial" })).toBe("trial");
+    expect(heroVariant({ env: "current" })).toBe("current");
+    expect(paceLabel(14, 17).tone).not.toBe("red" as string);
+    expect(["leaf", "blue", "amber"]).toContain(paceLabel(14, 17).tone);
   });
 
   it("counts Leo's example mastery against the grade 4 map without calling it a test score", () => {
@@ -158,8 +172,21 @@ describe("child safety checks", () => {
     const childFiles = [...walk("src/app/child"), "src/app/demo/practice/page.tsx", "src/components/saige/Player.tsx"];
     for (const file of childFiles) {
       const source = readFileSync(file, "utf8");
-      expect(source).not.toMatch(/ComparisonTracker|publicBenchmarks|NAEP|FAST Mathematics/);
+      expect(source).not.toMatch(/ComparisonTracker|publicBenchmarks|NAEP|FAST Mathematics|See public benchmarks/);
     }
+  });
+
+  it("keeps public benchmarks collapsed and off the demo's first view", () => {
+    const tracker = readFileSync("src/components/saige/ComparisonTracker.tsx", "utf8");
+    expect(tracker).toContain("<details");
+    expect(tracker).not.toMatch(/<details[^>]*\bopen\b/);
+    expect(tracker).not.toMatch(/#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i);
+    const demo = readFileSync("src/components/saige/DemoShowcase.tsx", "utf8");
+    expect(demo).toContain('useState<TabId>("practice")');
+    expect(demo).toContain('tab === "progress"');
+    expect(demo).toContain("Progress and grade level");
+    const first = demo.slice(0, demo.indexOf('tab === "progress"'));
+    expect(first).not.toContain("<ComparisonTracker");
   });
 
   it("has no purchase element reachable from child or demo routes", () => {
