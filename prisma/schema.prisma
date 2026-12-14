@@ -33,6 +33,8 @@ model Child {
   practiceDays Int               @default(31)
   calmEnabled  Boolean           @default(true)
   readAloud    Boolean           @default(false)
+  /// Grade-level skills mastered when the placement check finished. Null until then.
+  startingMastered Int?
   createdAt    DateTime          @default(now())
   states       SkillState[]
   attempts     Attempt[]

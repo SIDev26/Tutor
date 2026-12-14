@@ -262,6 +262,13 @@ async function finish(sessionId: string) {
       data: { current, best: Math.max(streak.best, current), lastCountedDate: today },
     });
   }
+  if (session.kind === "DIAGNOSTIC" && session.child.startingMastered == null) {
+    const mastered = await prisma.saigeProgress.findMany({
+      where: { childId: session.childId, state: "MASTERED" },
+    });
+    const count = mastered.filter((row) => BENCHMARK_BY_CODE.get(row.skillCode)?.grade === session.child.grade).length;
+    await prisma.child.update({ where: { id: session.childId }, data: { startingMastered: count } });
+  }
   return {
     mode: "done" as const,
     nickname: session.child.nickname,

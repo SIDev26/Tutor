@@ -76,6 +76,7 @@ export default async function HouseholdPage({
             childName={child.nickname}
             grade={child.grade}
             masteredCodes={masteredCodes}
+            startingMastered={child.startingMastered}
           />
         );
       })}
