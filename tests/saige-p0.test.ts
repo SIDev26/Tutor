@@ -1,0 +1,135 @@
+import { readFileSync, readdirSync, statSync } from "fs";
+import { join } from "path";
+import { describe, expect, it } from "vitest";
+import { answersMatch } from "../src/saige/answers";
+import { BENCHMARKS, K1_PROBE, benchmarksForGrade } from "../src/saige/benchmarks";
+import { k1GapFound, nextDiagnosticItem } from "../src/saige/diagnostic";
+import { templateCount } from "../src/saige/items";
+import { masteryDecision } from "../src/saige/mastery";
+import { REVIEW_DAYS, nextReview } from "../src/saige/review";
+import { countStreak } from "../src/saige/streak";
+
+describe("benchmark map", () => {
+  it("seeds all 184 K–5 benchmarks", () => {
+    expect(BENCHMARKS).toHaveLength(184);
+    expect(benchmarksForGrade(0)).toHaveLength(22);
+    expect(benchmarksForGrade(1)).toHaveLength(26);
+    expect(benchmarksForGrade(2)).toHaveLength(27);
+    expect(benchmarksForGrade(3)).toHaveLength(34);
+    expect(benchmarksForGrade(4)).toHaveLength(39);
+    expect(benchmarksForGrade(5)).toHaveLength(36);
+    const codes = new Set(BENCHMARKS.map((skill) => skill.code));
+    for (const skill of BENCHMARKS) {
+      for (const prereq of skill.prereqs) expect(codes.has(prereq)).toBe(true);
+    }
+  });
+
+  it("gives every grade 2–5 benchmark three templates, and grades 3–4 a fourth", () => {
+    for (const skill of BENCHMARKS.filter((item) => item.phase === "P0")) {
+      expect(templateCount(skill.code)).toBeGreaterThanOrEqual(3);
+      if (skill.grade === 3 || skill.grade === 4) expect(templateCount(skill.code)).toBe(4);
+    }
+    for (const code of K1_PROBE) expect(BENCHMARKS.some((skill) => skill.code === code)).toBe(true);
+  });
+});
+
+describe("answer equivalence", () => {
+  it("accepts equivalent fractions and decimals", () => {
+    expect(answersMatch("1/2", "2/4")).toBe(true);
+    expect(answersMatch("0.50", "0.5")).toBe(true);
+    expect(answersMatch("3/5", "3/10")).toBe(false);
+  });
+});
+
+describe("mastery gate", () => {
+  const attempt = (index: number, sessionId: string, overrides: Partial<{ correct: boolean; hintsUsed: number; themed: boolean; at: string }> = {}) => ({
+    correct: true,
+    level: "STANDARD" as const,
+    hintsUsed: 0,
+    themed: index === 0,
+    sessionId,
+    at: overrides.at ?? new Date(Date.UTC(2026, 11, 1 + (index % 3))).toISOString(),
+    ...overrides,
+  });
+
+  it("stays in practice until accuracy, independence, application, and spread are met", () => {
+    const attempts = Array.from({ length: 8 }, (_, index) => attempt(index, index < 4 ? "a" : "b"));
+    expect(masteryDecision(attempts, new Date("2026-12-10T00:00:00Z")).status).toBe("PRACTICING");
+  });
+
+  it("marks almost there, then mastered after a later correct review", () => {
+    const attempts = [
+      ...Array.from({ length: 10 }, (_, index) => attempt(index, index < 5 ? "a" : "b", { at: "2026-12-01T00:00:00Z", themed: index === 9 })),
+    ];
+    expect(masteryDecision(attempts, new Date("2026-12-02T00:00:00Z")).status).toBe("ALMOST_THERE");
+    const later = [...attempts, attempt(11, "c", { at: "2026-12-04T00:00:00Z" })];
+    expect(masteryDecision(later, new Date("2026-12-05T00:00:00Z")).status).toBe("MASTERED");
+  });
+});
+
+describe("review scheduler", () => {
+  it("uses 3, 7, 16, 35, then 60 days and resets after a miss", () => {
+    expect(REVIEW_DAYS).toEqual([3, 7, 16, 35, 60]);
+    expect(nextReview(0, true).days).toBe(7);
+    expect(nextReview(3, true).days).toBe(60);
+    expect(nextReview(2, false)).toEqual({ index: 0, days: 3 });
+  });
+});
+
+describe("streak freeze", () => {
+  it("uses a freeze on a missed planned day", () => {
+    const result = countStreak({
+      completedDates: ["2026-12-11", "2026-12-09"],
+      freezes: 2,
+      today: "2026-12-11",
+    });
+    expect(result.current).toBe(2);
+    expect(result.freezesLeft).toBe(0);
+  });
+});
+
+describe("diagnostic", () => {
+  it("samples every strand before walking on, and names a K–1 gap", () => {
+    const first = nextDiagnosticItem({ grade: 4, results: [], probed: [] });
+    expect(first?.code.startsWith("MA.4.")).toBe(true);
+    const gap = k1GapFound({
+      grade: 4,
+      results: [
+        { code: "MA.K.NSO.1.1", result: "miss" },
+        { code: "MA.K.NSO.3.2", result: "miss" },
+      ],
+      probed: ["MA.K.NSO.1.1", "MA.K.NSO.3.2"],
+    });
+    expect(gap).toBe(true);
+  });
+});
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return walk(path);
+    return /\.(tsx|css)$/.test(path) ? [path] : [];
+  });
+}
+
+describe("child safety checks", () => {
+  const files = [
+    ...walk("src/components/saige"),
+    ...walk("src/app/child"),
+    ...walk("src/app/demo"),
+  ];
+
+  it("has no red tokens in child or demo views", () => {
+    const banned = /#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i;
+    for (const file of files) {
+      expect(readFileSync(file, "utf8")).not.toMatch(banned);
+    }
+  });
+
+  it("has no purchase element reachable from child or demo routes", () => {
+    const banned = /\/pricing|Kids' Promise|\$24|\$399|\$120|upsell|paywall|Add to cart/i;
+    for (const file of files) {
+      expect(readFileSync(file, "utf8")).not.toMatch(banned);
+    }
+  });
+});

@@ -61,9 +61,9 @@ export default function HomePage() {
               <span>Real understanding.</span>
             </h1>
             <p className="hero-copy">
-              Saige is a mastery tutor for families teaching math at home. A child does a short
-              practice. You see the record. This build practices a grades 2–4 Common Core map.
-              Wider K–5 coverage is still ahead.
+              Saige is a math tutor for Florida home-education families. It finds the gap, practices
+              in calm 10–20 minute sessions, and keeps a record. This build covers Florida B.E.S.T.
+              benchmarks for grades 2–5. Full K–1 practice comes later. A short K–1 gap probe is in the placement check.
             </p>
             <div className="hero-actions">
               <Link className="btn" href="/demo">
@@ -152,6 +152,13 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="shell" style={{ paddingBottom: 8 }}>
+          <article className="card" style={{ padding: 18 }}>
+            <h2>Kids&apos; Promise</h2>
+            <p>No ads. No AI chat for children. We don&apos;t sell children&apos;s data. No upsells or purchase prompts shown to children.</p>
+            <p><a href="/pricing">Proposed prices</a></p>
+          </article>
+        </section>
         <section id="pricing">
           <div className="section-wrap">
             <div className="section-heading">

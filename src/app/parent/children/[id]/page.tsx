@@ -74,18 +74,14 @@ export default async function ChildPage({
               : `${week.minutes} minutes · ${week.answered} questions · ${accuracy}% correct`}
           </p>
           <div className="no-print mt-4 flex flex-wrap gap-2">
-            <form method="post" action={`/api/children/${id}/sessions`}>
+            <form method="post" action={`/api/children/${id}/saige`}>
               <input type="hidden" name="kind" value="DIAGNOSTIC" />
-              <button className="btn" type="submit">Start diagnostic</button>
+              <button className="btn" type="submit">Start placement check</button>
             </form>
-            {approved ? (
-              <form method="post" action={`/api/children/${id}/sessions`}>
-                <input type="hidden" name="kind" value="PRACTICE" />
-                <button className="btn" type="submit">Start practice</button>
-              </form>
-            ) : (
-              <Link className="btn" href={`/parent/children/${id}/plan`}>Approve a plan first</Link>
-            )}
+            <form method="post" action={`/api/children/${id}/saige`}>
+              <input type="hidden" name="kind" value="DAILY" />
+              <button className="btn" type="submit">Start today&apos;s session</button>
+            </form>
           </div>
           <p className="mt-3 text-sm text-[var(--muted)]">
             Starting a session locks this browser into child mode until you enter your password.

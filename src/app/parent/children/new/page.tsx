@@ -20,6 +20,7 @@ export default async function NewChildPage({
             <option value="2">Grade 2</option>
             <option value="3">Grade 3</option>
             <option value="4">Grade 4</option>
+            <option value="5">Grade 5</option>
           </select>
         </label>
         <label className="field">
