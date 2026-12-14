@@ -49,7 +49,7 @@ export async function beginSession(childId: string, kind: "DIAGNOSTIC" | "DAILY"
     data: { status: "COMPLETE", endedAt: new Date() },
   });
   return prisma.saigeSession.create({
-    data: { childId, kind, plannedMinutes: child.dailyMinutes, status: "ACTIVE" },
+    data: { childId, kind, plannedMinutes: kind === "DIAGNOSTIC" ? 14 : child.dailyMinutes, status: "ACTIVE" },
   });
 }
 
@@ -84,13 +84,16 @@ export async function playState(childId: string): Promise<
   if (!session) return { mode: "map" };
   const elapsed = Date.now() - session.startedAt.getTime();
   const answered = session.answers.filter((row) => row.given);
-  if (elapsed >= session.plannedMinutes * 60 * 1000 || answered.length >= sessionSlots(session.plannedMinutes).review + sessionSlots(session.plannedMinutes).core + sessionSlots(session.plannedMinutes).close) {
+  const diagnostic = session.kind === "DIAGNOSTIC";
+  const minuteCap = diagnostic ? Math.min(session.plannedMinutes, 14) : session.plannedMinutes;
+  const slots = sessionSlots(session.plannedMinutes);
+  const itemCap = diagnostic ? 15 : slots.review + slots.core + slots.close;
+  if (elapsed >= minuteCap * 60 * 1000 || answered.length >= itemCap) {
     return finish(session.id);
   }
   const pending = session.answers.find((row) => !row.given);
   const item = pending ?? (await makeNext(session.id, session.childId, session.kind, session.child.grade, themeOf(session.child.interest), session.child.nickname, answered.length));
   const choices = JSON.parse(item.choicesJson) as { id: string; text: string; correct?: boolean }[];
-  const slots = sessionSlots(session.plannedMinutes);
   return {
     mode: "item",
     attemptId: item.id,
@@ -104,7 +107,7 @@ export async function playState(childId: string): Promise<
     listen: session.child.readAloud || session.child.grade <= 2 || session.kind === "DIAGNOSTIC",
     visual: JSON.parse(item.visualJson || "{}"),
     index: answered.length + 1,
-    total: slots.review + slots.core + slots.close,
+    total: itemCap,
     nickname: session.child.nickname,
     grade: session.child.grade,
   };

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { HeroActions } from "@/components/saige/HeroActions";
+import { HeroPreview } from "@/components/saige/HeroPreview";
 import { DemoShowcase } from "@/components/saige/DemoShowcase";
 import { PublicHeader } from "@/components/PublicHeader";
-import { StepMark } from "@/components/StepMark";
 import { ThemeArt } from "@/components/ThemeArt";
 import { TrustBanner } from "@/components/TrustBanner";
 import { THEMES, type InterestId } from "@/lib/interest";
@@ -45,7 +45,7 @@ const prices = [
   {
     name: "Microschool",
     price: "$120/seat",
-    detail: "Proposed seat price. Not available to buy in this build.",
+    detail: "Proposed seat price for a small school.",
   },
 ] as const;
 
@@ -56,20 +56,30 @@ export default function HomePage() {
       <PublicHeader />
       <main>
         <section className="hero saige-hero">
-          <div className="hero-content">
-            <StepMark size={84} />
-            <p className="eyebrow hero-eyebrow">K–5 math · Florida home-education</p>
-            <h1>
-              Small steps.
-              <br />
-              <span>Real understanding.</span>
-            </h1>
-            <p className="hero-copy">
-              Saige is a math tutor for Florida home-education families. It finds the gap, practices
-              in calm 10–20 minute sessions, and keeps a record. This build covers Florida B.E.S.T.
-              benchmarks for grades 2–5. Full K–1 practice comes later. A short K–1 gap probe is in the placement check.
-            </p>
-            <HeroActions envVariant={variant} />
+          <div className="hero-grid">
+            <div className="hero-copy-col">
+              <p className="eyebrow hero-eyebrow">K–5 math · Florida home-education</p>
+              <h1>
+                Small steps.
+                <br />
+                <span>Real understanding.</span>
+              </h1>
+              <p className="hero-copy">
+                Saige is a math tutor for Florida home-education families. It finds the gap, practices
+                in calm 10–20 minute sessions, and keeps a record. Florida B.E.S.T. math for grades 2–5, with a quick K–1 gap check built in.
+              </p>
+              <HeroActions envVariant={variant} />
+            </div>
+            <HeroPreview />
+          </div>
+        </section>
+
+        <section className="demo-band" id="demo">
+          <div className="shell">
+            <div className="section-heading">
+              <h2>Try the demo</h2>
+              <p className="section-lede">Leo, grade 4, is an example. No account, and nothing is saved.</p>
+            </div>
             <DemoShowcase embedded />
           </div>
         </section>
@@ -128,7 +138,7 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>Interest themes</h2>
               <p className="section-lede">
-                A soft tint on about a tenth of the practice screen. The story changes. The numbers do not.
+                Sports, Space, Gaming, or Movies. The story changes. The numbers stay the same.
               </p>
             </div>
             <div className="theme-row">
@@ -142,7 +152,7 @@ export default function HomePage() {
                   >
                     <ThemeArt id={id} size={48} />
                     <b>{theme.name}</b>
-                    <span>{theme.ink}</span>
+                    <span>{theme.scene}</span>
                   </article>
                 );
               })}
@@ -190,7 +200,7 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>Proposed prices</h2>
               <p className="section-lede">
-                These figures are a proposal. Saige does not collect payment in this build.
+                These figures are a proposal. Saige does not collect a card.
               </p>
             </div>
             <div className="price-row">

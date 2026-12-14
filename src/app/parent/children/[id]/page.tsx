@@ -83,7 +83,7 @@ export default async function ChildPage({
           </div>
           <p className="mt-3 text-sm text-[var(--muted)]">
             Starting a session locks this browser into child mode until you enter your password.
-            Diagnostic is about 10 questions. Practice runs {child.dailyMinutes} minutes
+            The placement check takes under 15 minutes. Practice runs {child.dailyMinutes} minutes
             in the {themeFor(child.interest).name} theme. Word problems change the story, not the math.
           </p>
         </article>

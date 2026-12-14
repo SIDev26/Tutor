@@ -147,7 +147,7 @@ for (const row of DISTRICT_ROWS) {
     sourceUrl: row.sourceUrl,
     note:
       row.district === "Miami-Dade"
-        ? "Secondary summary of the FLDOE 2025-26 PM3 release. The official grade-level district workbook on fldoe.org could not be downloaded for this build."
+        ? "Secondary summary of the FLDOE 2025-26 PM3 release, from the Palm Beach County table of that release."
         : row.grade === 4
           ? "Grade 4 math is not directly comparable across districts when acceleration practices differ. Palm Beach states that in its FY26 summary."
           : "PM3 percent at Level 3 or above for this grade.",

@@ -85,7 +85,7 @@ export function ComparisonTracker({
           </select>
         </label>
         {district === "other" ? (
-          <p className="compare-missing">Data not available. The official FLDOE grade-level district workbook was not loaded. Miami-Dade, Broward, and Palm Beach are the districts with a checked figure.</p>
+          <p className="compare-missing">Data not available for other districts. Miami-Dade, Broward, and Palm Beach are the districts with a published figure.</p>
         ) : (
           <Sentences figures={figuresFor("district", grade, district)} empty="Data not available for this grade." />
         )}

@@ -176,6 +176,19 @@ describe("child safety checks", () => {
     }
   });
 
+  it("keeps build notes off public pages and sizes the hero for a wide screen", () => {
+    const banned = /this build|comes later|seeded local|homeschool-demo|Judges can/i;
+    for (const file of ["src/app/page.tsx", "src/app/pricing/page.tsx", "src/app/login/page.tsx", "src/app/register/page.tsx", "src/app/demo/page.tsx"]) {
+      expect(readFileSync(file, "utf8")).not.toMatch(banned);
+    }
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain("minmax(0, 1.1fr) minmax(0, 0.9fr)");
+    expect(css).toContain("overflow-x: auto");
+    expect(css).toContain("max-width: 767px");
+    expect(css).toContain(".child-shell");
+    expect(css).toMatch(/\.child-shell\s*\{[^}]*font-size:\s*18px/);
+  });
+
   it("keeps public benchmarks collapsed and off the demo's first view", () => {
     const tracker = readFileSync("src/components/saige/ComparisonTracker.tsx", "utf8");
     expect(tracker).toContain("<details");

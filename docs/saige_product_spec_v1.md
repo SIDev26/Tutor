@@ -31,7 +31,7 @@ Coverage by grade is in [SAIGE_COVERAGE.md](SAIGE_COVERAGE.md).
 
 ## 3. Learning loop
 
-Placement is about 15–25 items, no visible timer. It starts in the enrolled grade, samples every strand, walks to a prerequisite after two misses, and can move one grade ahead after two clean corrects. Below grade 2 it runs the K–1 probe and tells the parent if a gap is found.
+Placement stops at 15 items or 14 minutes, whichever comes first, with no visible timer. It stays under 15 minutes. It starts in the enrolled grade, samples every strand, walks to a prerequisite after two misses, and can move one grade ahead after two clean corrects. Below grade 2 it runs the K–1 probe and tells the parent if a gap is found.
 
 A daily session is about 20% review, 60% the target skill, 20% a short check. The target is the earliest unmastered grade 2–5 skill whose P0 prerequisites are mastered. Support, standard, and apply levels move with recent results.
 

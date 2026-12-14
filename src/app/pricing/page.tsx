@@ -6,7 +6,7 @@ const prices = [
   ["Placement check", "Free", "The diagnostic, before any paid plan."],
   ["Plus", "$24/mo or $199/yr", "Proposed family price for ongoing practice."],
   ["Mastery (ESA)", "$399", "Proposed. Not an ESA approval."],
-  ["Microschool", "$120/seat", "Proposed seat price. Not for sale in this build."],
+  ["Microschool", "$120/seat", "Proposed seat price for a small school."],
 ];
 
 export default function PricingPage() {
@@ -15,7 +15,7 @@ export default function PricingPage() {
       <PublicHeader />
       <main className="shell page-main">
         <h1>Proposed prices</h1>
-        <p className="lede">Saige does not collect payment in this build. These figures are a proposal.</p>
+        <p className="lede">These figures are a proposal. Saige does not collect a card.</p>
         <TrustBanner />
         <section className="card" style={{ marginTop: 16, padding: 18 }}>
           <h2>Kids&apos; Promise</h2>
@@ -31,7 +31,11 @@ export default function PricingPage() {
             </article>
           ))}
         </div>
-        <p style={{ marginTop: 16 }}><Link href="/register">Create a parent account</Link></p>
+        <p style={{ marginTop: 16 }}>
+          <Link href="/register?next=trial">Start 14-day trial</Link>
+          {" · "}
+          <Link href="/register">Create a parent account</Link>
+        </p>
       </main>
     </>
   );

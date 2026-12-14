@@ -5,7 +5,7 @@ export default async function NewChildPage({
 }) {
   const params = await searchParams;
   return (
-    <main className="max-w-lg">
+    <main className="mx-auto max-w-lg">
       <h1 className="font-serif text-4xl">Add a child</h1>
       <p className="mt-2 text-[var(--muted)]">Nickname or first name only. Florida B.E.S.T. practice is grades 2–5. You choose the session length and the interest theme.</p>
       {params.error && <p className="note mt-4">{params.error}</p>}
