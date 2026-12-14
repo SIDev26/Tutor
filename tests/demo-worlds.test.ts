@@ -72,4 +72,11 @@ describe("demo theme worlds", () => {
     expect(flavorPrompt("animals", "Leo's mission counted 4 stars")).toContain("paw prints");
     expect(flavorPrompt("animals", "Leo's mission counted 4 stars").match(/\d+/g)).toEqual(["4"]);
   });
+
+  it("does not speak when a demo theme button is tapped", () => {
+    const source = readFileSync("src/components/saige/DemoPlayer.tsx", "utf8");
+    const chooseWorld = source.slice(source.indexOf("function chooseWorld"), source.indexOf("function choose("));
+    expect(chooseWorld).not.toMatch(/speak\(|speechSynthesis|stop\(/);
+    expect(source).toMatch(/onClick=\{\(\) => void speak\(prompt\)\}/);
+  });
 });

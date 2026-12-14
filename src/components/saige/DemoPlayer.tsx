@@ -85,13 +85,11 @@ export function DemoPlayer() {
   }, [celebrate]);
 
   function chooseWorld(next: WorldId) {
-    stop();
     setWorldId(next);
     const url = new URL(window.location.href);
     url.searchParams.set("theme", next);
     window.history.replaceState(null, "", url);
     load(seed, next);
-    void speak(next === "tennis" ? "Tennis" : next === "space" ? "Space" : "Animals");
   }
 
   function choose(choiceId: string, text: string) {
