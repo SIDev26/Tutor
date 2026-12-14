@@ -1,10 +1,10 @@
-import { SaigePlayer } from "@/components/saige/Player";
+import { DemoPlayer } from "@/components/saige/DemoPlayer";
 
 export default function DemoPracticePage() {
   return (
     <div className="child-shell">
       <div className="shell practice-column">
-        <SaigePlayer demo grade={4} name="Leo" />
+        <DemoPlayer />
       </div>
     </div>
   );

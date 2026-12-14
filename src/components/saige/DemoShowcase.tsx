@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { ComparisonTracker } from "@/components/saige/ComparisonTracker";
 import { track } from "@/saige/analytics";
 import { exampleMasteredCodes } from "@/saige/plan";
+
+const DemoPlayer = dynamic(() => import("@/components/saige/DemoPlayer").then((mod) => mod.DemoPlayer), { ssr: false });
 
 const TABS = [
   { id: "practice", label: "1 · Themed practice" },
@@ -45,11 +48,15 @@ export function DemoShowcase({ embedded = false }: { embedded?: boolean }) {
         ))}
       </div>
       {tab === "practice" && (
-        <article className="card demo-card">
-          <h2>Personalized, themed practice</h2>
-          <p>Sports, Space, Gaming, or Movies. The story changes. The numbers do not. No account, no chat, and no price.</p>
-          <Link className="btn" href="/demo/practice" onClick={() => track("demo_start")}>Open themed practice</Link>
-        </article>
+        embedded ? (
+          <article className="card demo-card">
+            <h2>Personalized, themed practice</h2>
+            <p>Tennis, Space, or Animals. The story changes. The numbers do not. No account, no chat, and no price.</p>
+            <Link className="btn" href="/demo?theme=tennis" onClick={() => track("demo_start")}>Open themed practice</Link>
+          </article>
+        ) : (
+          <DemoPlayer />
+        )
       )}
       {tab === "progress" && (
         <ComparisonTracker
