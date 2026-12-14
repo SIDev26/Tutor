@@ -1,140 +1,185 @@
 import Link from "next/link";
 import { PublicHeader } from "@/components/PublicHeader";
+import { StepMark } from "@/components/StepMark";
+import { ThemeArt } from "@/components/ThemeArt";
+import { TrustBanner } from "@/components/TrustBanner";
+import { THEMES, type InterestId } from "@/lib/interest";
 
-const week = [
+const steps = [
   {
     n: "01",
-    tile: "tile-blue",
-    icon: "child",
-    text: "You add a child with a nickname and a grade. No child email.",
+    title: "You set the time",
+    text: "Choose 10, 15, or 20 minutes. Add a child with a nickname and a grade. No child email.",
   },
   {
     n: "02",
-    tile: "tile-green",
-    icon: "check",
-    text: "They take a short diagnostic. About ten questions.",
+    title: "A short placement",
+    text: "About ten questions on a Common Core map for grades 2–4. Practice waits until you approve the plan.",
   },
   {
     n: "03",
-    tile: "tile-amber",
-    icon: "plan",
-    text: "You approve or change the plan. Practice waits for that.",
-  },
-  {
-    n: "04",
-    tile: "tile-blue",
-    icon: "practice",
-    text: "Daily work stays on frontier skills, with review mixed in.",
-  },
-  {
-    n: "05",
-    tile: "tile-green",
-    icon: "record",
-    text: "You get a plain weekly note, alerts, and a portfolio export.",
+    title: "A two-minute note",
+    text: "Each week: sessions, problems, time, and which skills are Mastered, Building, or Up next.",
   },
 ] as const;
 
-const points = [
+const prices = [
   {
-    n: "01",
-    tile: "tile-blue",
-    icon: "map",
-    title: "The map",
-    text: "Addition and subtraction with regrouping, place value, multiplication facts, and introductory fractions. About twenty skills, grades 2–4.",
+    name: "Placement check",
+    price: "Free",
+    detail: "The diagnostic, before any paid plan.",
   },
   {
-    n: "02",
-    tile: "tile-amber",
-    icon: "mistake",
-    title: "The mistake, named",
-    text: "Wrong answers are tied to a specific mix-up, like skipping a trade of ten or flipping a fraction. The child sees a short written explanation.",
+    name: "Plus",
+    price: "$24/mo or $199/yr",
+    detail: "Proposed family price for ongoing practice.",
   },
   {
-    n: "03",
-    tile: "tile-green",
-    icon: "folder",
-    title: "The record is yours",
-    text: "No third-party analytics. Delete a child's record when you want. Export CSV or a printable PDF for a homeschool portfolio.",
+    name: "Mastery (ESA)",
+    price: "$399",
+    detail: "Proposed. A portfolio record a Florida ESA family might use. Not an ESA approval.",
+  },
+  {
+    name: "Microschool",
+    price: "$120/seat",
+    detail: "Proposed seat price. Not available to buy in this build.",
   },
 ] as const;
 
-function Icon({ name }: { name: string }) {
-  const common = {
-    width: 26,
-    height: 26,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.75,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  if (name === "child") {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="8" r="3" />
-        <path d="M5 19c1.2-3 3.4-4.5 7-4.5S17.8 16 19 19" />
-      </svg>
-    );
-  }
-  if (name === "check") {
-    return (
-      <svg {...common}>
-        <rect x="5" y="3.5" width="14" height="17" rx="2" />
-        <path d="M8.5 12.5l2.2 2.2 4.8-5" />
-      </svg>
-    );
-  }
-  if (name === "plan") {
-    return (
-      <svg {...common}>
-        <path d="M8 4h8" />
-        <path d="M8 8h8" />
-        <path d="M8 12h5" />
-        <rect x="4" y="2" width="16" height="20" rx="2" />
-      </svg>
-    );
-  }
-  if (name === "practice") {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v4.5l3 2" />
-      </svg>
-    );
-  }
-  if (name === "record") {
-    return (
-      <svg {...common}>
-        <path d="M7 3.5h7l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-10.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z" />
-        <path d="M14 3.5V9h5.5" />
-      </svg>
-    );
-  }
-  if (name === "map") {
-    return (
-      <svg {...common}>
-        <path d="M4 7.5l5-2 6 2 5-2v11l-5 2-6-2-5 2z" />
-        <path d="M9 5.5v11" />
-        <path d="M15 7.5v11" />
-      </svg>
-    );
-  }
-  if (name === "mistake") {
-    return (
-      <svg {...common}>
-        <path d="M12 4l8 14H4z" />
-        <path d="M12 10v3.5" />
-        <path d="M12 16.5h.01" />
-      </svg>
-    );
-  }
+export default function HomePage() {
   return (
-    <svg {...common}>
-      <path d="M4 8.5h6l2 2h8v9H4z" />
-      <path d="M4 8.5V6.8A1.8 1.8 0 0 1 5.8 5H10" />
-    </svg>
+    <>
+      <PublicHeader />
+      <main>
+        <section className="hero saige-hero">
+          <div className="hero-content">
+            <StepMark size={84} />
+            <p className="eyebrow hero-eyebrow">K–5 math · Florida home-education</p>
+            <h1>
+              Small steps.
+              <br />
+              <span>Real understanding.</span>
+            </h1>
+            <p className="hero-copy">
+              Saige is a mastery tutor for families teaching math at home. A child does a short
+              practice. You see the record. This build practices a grades 2–4 Common Core map.
+              Wider K–5 coverage is still ahead.
+            </p>
+            <div className="hero-actions">
+              <Link className="btn" href="/demo">
+                Try the example <Arrow />
+              </Link>
+              <Link className="btn-quiet" href="/register">Create a parent account</Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="shell trust-wrap">
+          <TrustBanner />
+        </section>
+
+        <section className="band-blue">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <h2>What a week looks like</h2>
+            </div>
+            <div className="step-grid three">
+              {steps.map((step) => (
+                <article className="step" key={step.n}>
+                  <div className="step-kicker">
+                    <span className="step-number">{step.n}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="section-wrap">
+            <div className="section-heading">
+              <h2>Interest themes</h2>
+              <p className="section-lede">
+                A soft tint on about a tenth of the practice screen. The story changes. The numbers do not.
+              </p>
+            </div>
+            <div className="theme-row">
+              {(Object.keys(THEMES) as InterestId[]).map((id) => {
+                const theme = THEMES[id];
+                return (
+                  <article
+                    key={id}
+                    className="theme-card"
+                    style={{ background: theme.tint, borderColor: theme.border, color: theme.ink }}
+                  >
+                    <ThemeArt id={id} size={48} />
+                    <b>{theme.name}</b>
+                    <span>{theme.ink}</span>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="band-green">
+          <div className="section-wrap">
+            <div className="step-grid three">
+              <article className="step">
+                <h3>Calm Mode</h3>
+                <p>
+                  If a child misses again and again, Saige says “Let’s take a breath and look at it
+                  together,” then walks the same problem one small step at a time. The clock stays hidden.
+                </p>
+              </article>
+              <article className="step">
+                <h3>Mistakes stay amber</h3>
+                <p>
+                  A miss shows “Not yet. Here’s a hint.” Child screens do not use red. Mastered work is
+                  leaf green.
+                </p>
+              </article>
+              <article className="step">
+                <h3>Your portfolio</h3>
+                <p>
+                  Print or save a Florida home-education portfolio summary. It is a practice record, not a
+                  formal evaluation. It prints in black and white.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <h2>Proposed prices</h2>
+              <p className="section-lede">
+                These figures are a proposal. Saige does not collect payment in this build.
+              </p>
+            </div>
+            <div className="price-row">
+              {prices.map((tier) => (
+                <article className="card price-card" key={tier.name}>
+                  <p className="proposed-pill">Proposed</p>
+                  <h3>{tier.name}</h3>
+                  <p className="price-figure">{tier.price}</p>
+                  <p>{tier.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="site-footer">
+        <div className="shell">
+          <p>Saige · Small steps. Real understanding.</p>
+          <p>Grades 2–4 practice map in this build. Example child: Leo, grade 4.</p>
+        </div>
+      </footer>
+    </>
   );
 }
 
@@ -144,81 +189,5 @@ function Arrow() {
       <path d="M5 12h14" />
       <path d="M13 6l6 6-6 6" />
     </svg>
-  );
-}
-
-export default function HomePage() {
-  return (
-    <>
-      <PublicHeader />
-      <main>
-        <section className="hero">
-          <img
-            className="hero-art"
-            src="/hero-family.png"
-            alt="A parent and child at a table with fraction tiles, a blue notebook, and an apple"
-          />
-          <div className="hero-content">
-            <p className="eyebrow hero-eyebrow">Grades 2–4 · homeschool pilot</p>
-            <h1>
-              A parent decides
-              <br />
-              <span>what gets practiced next.</span>
-            </h1>
-            <p className="hero-copy">
-              Beacon places a child on a short Common Core skill map, then gives 15–20 minutes of
-              practice on the skills that are actually ready. Mastery comes from the attempts, not from a
-              model. Explanations are written ahead of time. Nothing here chats with a child.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn" href="/register">
-                Start a household <Arrow />
-              </Link>
-              <Link className="btn-quiet" href="/login">I already have an account</Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="band-blue">
-          <div className="section-wrap">
-            <div className="section-heading">
-              <h2>What a week looks like</h2>
-            </div>
-            <div className="step-grid">
-              {week.map((step) => (
-                <article className="step" key={step.n}>
-                  <div className="step-kicker">
-                    <div className={`step-symbol ${step.tile}`}>
-                      <Icon name={step.icon} />
-                    </div>
-                    <span className="step-number">{step.n}</span>
-                  </div>
-                  <p>{step.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="band-green">
-          <div className="section-wrap">
-            <div className="step-grid three">
-              {points.map((point) => (
-                <article className="step" key={point.n}>
-                  <div className="step-kicker">
-                    <div className={`step-symbol ${point.tile}`}>
-                      <Icon name={point.icon} />
-                    </div>
-                    <span className="step-number">{point.n}</span>
-                  </div>
-                  <h3>{point.title}</h3>
-                  <p>{point.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-    </>
   );
 }

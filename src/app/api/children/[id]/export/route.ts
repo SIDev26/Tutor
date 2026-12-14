@@ -27,12 +27,12 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     const report = await weeklyReportFor(id);
     const stateBySkill = new Map(child.states.map((state) => [state.skillId, state]));
     const lines = [
-      "Beacon Math record",
+      "Saige Florida home-education portfolio summary",
       `Child: ${child.nickname}`,
       `Grade: ${child.grade}`,
       `Exported: ${stamp}`,
       "",
-      "This file is for a homeschool portfolio. It lists nickname and grade only.",
+      "Practice record for a home-education portfolio. Nickname and grade only. Not a formal evaluation.",
       "",
       report?.report.headline ?? "",
       ...(report?.report.paragraphs ?? []),
@@ -50,7 +50,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     return new NextResponse(Buffer.from(bytes), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="beacon-${child.nickname}-${stamp}.pdf"`,
+        "Content-Disposition": `attachment; filename="saige-${child.nickname}-${stamp}.pdf"`,
       },
     });
   }
@@ -65,7 +65,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="beacon-${child.nickname}-${stamp}.csv"`,
+      "Content-Disposition": `attachment; filename="saige-${child.nickname}-${stamp}.csv"`,
     },
   });
 }

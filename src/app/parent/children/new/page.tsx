@@ -7,7 +7,7 @@ export default async function NewChildPage({
   return (
     <main className="max-w-lg">
       <h1 className="font-serif text-4xl">Add a child</h1>
-      <p className="mt-2 text-[var(--muted)]">Nickname or first name only. Grade 2, 3, or 4 for this pilot.</p>
+      <p className="mt-2 text-[var(--muted)]">Nickname or first name only. Grade 2, 3, or 4 for this pilot. You choose the session length and the interest theme.</p>
       {params.error && <p className="note mt-4">{params.error}</p>}
       <form className="card mt-6 grid gap-4 p-5" method="post" action="/api/children">
         <label className="field">
@@ -20,6 +20,23 @@ export default async function NewChildPage({
             <option value="2">Grade 2</option>
             <option value="3">Grade 3</option>
             <option value="4">Grade 4</option>
+          </select>
+        </label>
+        <label className="field">
+          <span>Session length</span>
+          <select name="dailyMinutes" defaultValue="15">
+            <option value="10">10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="20">20 minutes</option>
+          </select>
+        </label>
+        <label className="field">
+          <span>Interest theme</span>
+          <select name="interest" defaultValue="sports">
+            <option value="sports">Sports</option>
+            <option value="space">Space</option>
+            <option value="gaming">Gaming</option>
+            <option value="movies">Movies</option>
           </select>
         </label>
         <button className="btn" type="submit">Save child</button>

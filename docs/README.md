@@ -2,12 +2,14 @@
 
 This repository is the shared place for a small founding team. Each person may use a different assistant (Grok in Cursor, Claude / Claude Code, ChatGPT / Codex). Work arrives as a branch and a pull request. Jamie ([@SIDev26](https://github.com/SIDev26)) reviews it before it reaches `main`. Lovable stays on its own prototyping lane. See [TEAM_ONBOARDING.md](TEAM_ONBOARDING.md).
 
-`main` currently holds this hub. The two apps live on open pull requests that both target `main` and do not contain each other.
+`main` holds **Saige**, the Next.js app at the repository root, plus this hub. Saige is the product: parent accounts, a short diagnostic, mastery practice, a no-login example, and a printable home-education portfolio.
 
-| What | Where | Pull request |
-| --- | --- | --- |
-| Beacon Math MVP. Parent accounts, diagnostic, mastery practice, dashboard, export. Next.js, Prisma, Postgres. | Branch `cursor/beacon-math-mvp-c73d` | [#1](https://github.com/SIDev26/Tutor/pull/1) |
-| K-5 Tutor demo. Phone-first replica of the Lovable prototype. Mocked data, no backend. TanStack Start. | `k5-tutor-demo/` on branch `cursor/k5-tutor-demo-761a` | [#2](https://github.com/SIDev26/Tutor/pull/2) |
+The folder `k5-tutor-demo/` is an earlier phone-first prototype. It stays in the repo. It is not the product, and its deployment is left in place.
+
+| What | Where |
+| --- | --- |
+| Saige. Parent accounts, diagnostic, mastery practice, example path, portfolio. Next.js, Prisma, Postgres. | Repository root |
+| Earlier K-5 prototype. Mocked data, no backend. TanStack Start. | `k5-tutor-demo/` |
 
 ## Read these first
 

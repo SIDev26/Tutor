@@ -1,7 +1,7 @@
 import { prisma } from "@/server/db";
 import { asString, readBody, reply } from "@/server/http";
 import { readParent } from "@/server/auth";
-import { minutesSchema } from "@/lib/validators";
+import { interestSchema, minutesSchema } from "@/lib/validators";
 import { deleteChildRecords } from "@/server/learning";
 
 export const runtime = "nodejs";
@@ -18,6 +18,15 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   if (!child) return reply(request, "/parent", { error: "Child not found." }, 404);
   const body = await readBody(request);
   const intent = asString(body.intent);
+
+  if (intent === "interest") {
+    const interest = interestSchema.safeParse(asString(body.interest));
+    if (!interest.success) {
+      return reply(request, `/parent/children/${id}?error=Choose+Sports,+Space,+Gaming,+or+Movies.`, { error: "Choose an interest." }, 400);
+    }
+    await prisma.child.update({ where: { id }, data: { interest: interest.data } });
+    return reply(request, `/parent/children/${id}`, { ok: true });
+  }
 
   if (intent === "minutes") {
     const minutes = minutesSchema.safeParse(asString(body.dailyMinutes));

@@ -1,3 +1,7 @@
+# Earlier prototype (not the product)
+
+Saige, the Next.js app at the repository root, is the product. This folder is kept so its existing deployment is not deleted. Do not add features here.
+
 # K-5 Tutor demo
 
 Phone-first demo of **K-5 Tutor**, a parent-supervised math practice app for homeschool families (grades 2–4). It is a frontend-only interview demo: mocked data, no backend, no live AI, no real auth or payments. Family state is kept in `localStorage` under `k5-tutor-demo-v3`.

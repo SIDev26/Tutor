@@ -1,9 +1,9 @@
 "use client";
 
-export function PrintButton() {
+export function PrintButton({ label = "Print / Save as PDF" }: { label?: string }) {
   return (
     <button className="btn" type="button" onClick={() => window.print()}>
-      Print / Save as PDF
+      {label}
     </button>
   );
 }

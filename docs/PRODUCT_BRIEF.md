@@ -1,8 +1,8 @@
 # Product brief
 
-Working names: **SnugMath** (top pick) and **Beacon Math**. The name is not decided. See [DECISIONS.md](DECISIONS.md).
+The product name is **Saige**. Tagline: “Small steps. Real understanding.” See [DECISIONS.md](DECISIONS.md).
 
-Two apps exist, on separate open pull requests. Beacon Math ([pull request #1](https://github.com/SIDev26/Tutor/pull/1)) is a local full-stack MVP. The K-5 Tutor demo ([pull request #2](https://github.com/SIDev26/Tutor/pull/2)) is a frontend replica of a classmates’ Lovable project (“Screenshot Perfect”) and does not replace Beacon Math. Sentences marked **Inferred** are a founding proposal. They are not implemented in either app.
+Saige is the Next.js app at the repository root: parent accounts, a diagnostic, mastery practice, a no-login example (Leo, grade 4), and a printable Florida home-education portfolio. `k5-tutor-demo/` is an earlier prototype kept in the repo. It is not the product. Sentences marked **Inferred** are a founding proposal. They are not implemented.
 
 ## Problem
 

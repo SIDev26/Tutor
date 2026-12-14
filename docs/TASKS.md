@@ -8,18 +8,15 @@ Update this file in the same pull request that starts or finishes the work.
 
 | Task | Notes | Owner |
 | --- | --- | --- |
-| Review the Beacon visual restyle. | Landing, sign-in, create account, and the parent and child screens use the shared tokens from 2026-12-04. Product behavior is unchanged. | Jamie |
+| Review the Saige product pull request. | The Next.js app is Saige: landing, no-login example (Leo, grade 4), interest themes, Calm Mode, weekly note, Florida home-education portfolio print. Auth and Neon stay. `k5-tutor-demo/` is kept and is not the product. | Jamie |
 | Review the team-hub pull request and start using it as the source of truth. | Docs, contributing rules, assistant entry points, pull request template, code owners. | Jamie |
-| Review Beacon Math ([#1](https://github.com/SIDev26/Tutor/pull/1)) and the K-5 Tutor demo ([#2](https://github.com/SIDev26/Tutor/pull/2)). | Both target `main` and do not contain each other. Merge order is a decision. | Jamie |
-| Choose the product name, or explicitly keep working names for now. | SnugMath is the top pick. See [DECISIONS.md](DECISIONS.md). | Jamie |
 | Turn on branch protection for `main`: pull request required, one approval. | Manual path, if the API cannot do it: Settings → Rules. See the hub pull request for the exact API result. | Jamie |
 
 ## Next
 
 | Task | Notes | Owner |
 | --- | --- | --- |
-| Decide which surface is the product and which stays a demo. | Beacon Math has accounts and Postgres. The demo has the phone-first lesson, narration, and portfolio layout. | Jamie |
-| Align the price list with the proposed tiers. | Demo UI: $59 / month, $149 / quarter, $399 / year per child. Proposed: free check, Plus $24 / month or $199 / year, Mastery (ESA) $399, Microschool $120 / seat. Proposed rows are marked inferred in [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md). | Jamie |
+| Align any future checkout with the proposed tiers. | Landing page labels them proposed: free check, Plus $24 / month or $199 / year, Mastery (ESA) $399, Microschool $120 / seat. Nothing charges a card. | Jamie |
 | Replace `prisma db push` with a reviewed migration history. | Before any real family data. Beacon Math README. | Open |
 | Teacher pass on every child-facing explanation. | Beacon Math README. Required before a real pilot. | Open |
 | Widen the skill map past the grade 2–4 slice. | About twenty skills today (operations, base ten, fractions, a little measurement). K–5 coverage is inferred in the brief and is not built. | Open |

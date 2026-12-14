@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { TrustBanner } from "@/components/TrustBanner";
+import { themeFor } from "@/lib/interest";
 import { prisma } from "@/server/db";
 import { readParent } from "@/server/auth";
 export const dynamic = "force-dynamic";
@@ -23,10 +25,11 @@ export default async function HouseholdPage({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-serif text-4xl">Household</h1>
-          <p className="mt-1 text-[var(--muted)]">Each child has a nickname, a grade, and a skill map. Nothing else is stored about them.</p>
+          <p className="mt-1 text-[var(--muted)]">Each child has a nickname, a grade, a session length, and an interest theme. Nothing else is stored about them.</p>
         </div>
         <Link className="btn" href="/parent/children/new">Add a child</Link>
       </div>
+      <div className="mt-5"><TrustBanner /></div>
       {params.deleted && <p className="note mt-4">That child&apos;s record was deleted.</p>}
       {children.length === 0 ? (
         <section className="card mt-6 p-6">
@@ -44,7 +47,7 @@ export default async function HouseholdPage({
                   <h2 className="font-serif text-3xl">
                     <Link href={`/parent/children/${child.id}`}>{child.nickname}</Link>
                   </h2>
-                  <p className="text-[var(--muted)]">Grade {child.grade} · {child.dailyMinutes} min sessions</p>
+                  <p className="text-[var(--muted)]">Grade {child.grade} · {child.dailyMinutes} min · {themeFor(child.interest).name}</p>
                   <p className="mt-2 flex flex-wrap gap-2">
                     <span className="pill mastered">{mastered} mastered</span>
                     <span className="pill progress">{progress} in progress</span>
@@ -58,7 +61,7 @@ export default async function HouseholdPage({
         </div>
       )}
       <p className="mt-8 text-sm text-[var(--muted)]">
-        Beacon keeps this record on your account. It is not sent to an analytics service.
+        Saige keeps this record on your account. It is not sent to an analytics service.
       </p>
     </main>
   );

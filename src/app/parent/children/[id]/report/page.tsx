@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { prisma } from "@/server/db";
+import { PrintButton } from "@/components/PrintButton";
+import { WeeklyNote } from "@/components/WeeklyNote";
+import { formatWhen } from "@/lib/labels";
+import { formatPracticeTime, parentInsight, pickNoteSkills } from "@/lib/noteView";
 import { readParent } from "@/server/auth";
-import { weeklyReportFor } from "@/server/learning";
+import { childOverview, weeklyReportFor } from "@/server/learning";
 
 export const dynamic = "force-dynamic";
 
@@ -10,32 +13,51 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
   const parent = await readParent();
   if (!parent) redirect("/login");
   const { id } = await params;
-  const child = await prisma.child.findFirst({ where: { id, parentId: parent.sub } });
-  if (!child) notFound();
+  const overview = await childOverview(id);
+  if (!overview || overview.child.parentId !== parent.sub) notFound();
   const report = await weeklyReportFor(id);
   if (!report) notFound();
 
+  const nextTitles = report.report.nextSteps.map((step) => step.split(". ")[0] ?? step);
+  const skills = pickNoteSkills(overview.skills, nextTitles);
+  const insight = parentInsight({
+    nickname: report.child.nickname,
+    masteredTitle: skills.find((skill) => skill.state === "mastered")?.title ?? null,
+    buildingTitle: skills.find((skill) => skill.state === "building")?.title ?? null,
+    upNextTitle: skills.find((skill) => skill.state === "upnext")?.title ?? null,
+    fallback: report.report.paragraphs[0] ?? report.report.headline,
+  });
+  const from = report.stats.from.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const to = formatWhen(report.stats.to);
+
   return (
-    <main className="max-w-3xl">
-      <Link className="no-print text-sm text-[var(--muted)]" href={`/parent/children/${id}`}>Back to {report.child.nickname}</Link>
-      <p className="eyebrow mt-3">Last 7 days</p>
-      <h1 className="mt-1 font-serif text-4xl">Weekly note</h1>
-      <article className="card mt-4 p-6">
-        <p className="text-xl leading-relaxed">{report.report.headline}</p>
-        {report.report.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="mt-3 leading-relaxed">{paragraph}</p>
-        ))}
-        <h2 className="mt-6 font-serif text-2xl">Suggested next</h2>
-        <ul className="mt-2 list-disc pl-5">
-          {report.report.nextSteps.map((step) => (
-            <li key={step} className="mt-1">{step}</li>
+    <main className="portfolio-page">
+      <div className="no-print portfolio-actions">
+        <Link className="btn-quiet" href={`/parent/children/${id}`}>Back to {report.child.nickname}</Link>
+        <PrintButton label="Print Florida Portfolio PDF" />
+        <Link className="btn-quiet" href={`/parent/children/${id}/record`}>Full portfolio</Link>
+      </div>
+      <WeeklyNote
+        nickname={report.child.nickname}
+        grade={report.child.grade}
+        rangeLabel={`${from} – ${to}`}
+        sessions={report.stats.sessions}
+        problems={report.stats.answered}
+        timeLabel={formatPracticeTime(report.stats.minutes)}
+        skills={skills}
+        insight={insight}
+      />
+      {report.report.paragraphs.length > 0 && (
+        <section className="portfolio-extra">
+          <h2>This week, in words</h2>
+          {report.report.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
-        </ul>
-      </article>
+        </section>
+      )}
       <div className="no-print mt-4 flex flex-wrap gap-2">
-        <a className="btn" href={`/api/children/${id}/export?format=csv`}>Download CSV</a>
-        <a className="btn-quiet" href={`/api/children/${id}/export?format=pdf`}>Download PDF</a>
-        <Link className="btn-quiet" href={`/parent/children/${id}/record`}>Printable record</Link>
+        <a className="btn-quiet" href={`/api/children/${id}/export?format=csv`}>Download CSV</a>
+        <a className="btn-quiet" href={`/api/children/${id}/export?format=pdf`}>Download PDF file</a>
       </div>
     </main>
   );

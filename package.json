@@ -2,7 +2,7 @@
   "name": "beacon-math",
   "version": "0.1.0",
   "private": true,
-  "description": "Parent-controlled mastery practice for elementary math.",
+  "description": "Saige: small-step math mastery practice for home-education families.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

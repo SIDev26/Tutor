@@ -26,6 +26,8 @@ model Child {
   parent       User              @relation(fields: [parentId], references: [id], onDelete: Cascade)
   nickname     String
   grade        Int
+  /// sports | space | gaming | movies. Changes the story, not the math.
+  interest     String            @default("sports")
   dailyMinutes Int               @default(15)
   createdAt    DateTime          @default(now())
   states       SkillState[]

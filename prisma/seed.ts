@@ -57,12 +57,12 @@ async function main() {
     where: { email: DEMO_ADMIN },
     create: {
       email: DEMO_ADMIN,
-      name: "Beacon Admin",
+      name: "Saige Admin",
       role: "ADMIN",
       passwordHash: await bcrypt.hash("admin-demo-change", 10),
     },
     update: {
-      name: "Beacon Admin",
+      name: "Saige Admin",
       role: "ADMIN",
       passwordHash: await bcrypt.hash("admin-demo-change", 10),
     },

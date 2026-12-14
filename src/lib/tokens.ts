@@ -29,7 +29,7 @@ export function assertJwtSecret(
   if (env.NODE_ENV === "production") {
     if (!value) {
       throw new Error(
-        "JWT_SECRET is missing. Set JWT_SECRET to a random string of at least 32 characters in the host environment before starting Beacon Math.",
+        "JWT_SECRET is missing. Set JWT_SECRET to a random string of at least 32 characters in the host environment before starting Saige.",
       );
     }
     if (value.length < 32) {

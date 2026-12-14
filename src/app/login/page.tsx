@@ -11,7 +11,7 @@ export default async function LoginPage({
       <PublicHeader />
       <main className="auth-main">
         <h1>Parent sign in</h1>
-        <p className="lede">Children do not have passwords. You start their session, then unlock the device when they are done.</p>
+        <p className="lede">Children do not have passwords. You start their session, then unlock the device when they are done. Judges can also try the example with no account.</p>
         {params.error && <p className="note mt-4">{params.error}</p>}
         <form className="card grid gap-4" method="post" action="/api/auth/login">
           <label className="field">
@@ -26,7 +26,8 @@ export default async function LoginPage({
         </form>
         <p className="auth-foot">
           New household? <a className="underline" href="/register">Create a parent account</a>.
-          A local demo is seeded as parent@example.com / homeschool-demo.
+          Or <a className="underline" href="/demo">try the example</a> with no account.
+          A seeded local parent is parent@example.com / homeschool-demo.
         </p>
       </main>
     </>
