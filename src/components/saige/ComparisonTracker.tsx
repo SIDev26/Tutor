@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { track } from "@/saige/analytics";
-import { HONESTY_NOTE, NAEP_GRADE_NOTE, PACING_YEAR, gradeMasteryView, paceLabel } from "@/saige/comparison";
+import { HONESTY_NOTE, NAEP_GRADE_NOTE, gradeMasteryView, paceLabel } from "@/saige/comparison";
 import { nextSkills } from "@/saige/plan";
-import { DISTRICT_NAMES, figuresFor, type PublicFigure } from "@/saige/publicBenchmarks";
+import { DISTRICT_NAMES, benchmarkLine } from "@/saige/publicBenchmarks";
 
 export function ComparisonTracker({
   childName,
@@ -31,12 +31,12 @@ export function ComparisonTracker({
     <section className="compare" aria-label="On track for grade level">
       <header className="compare-head">
         <div>
-          <p className="compare-kicker">On track for grade level{example ? " · Example data" : ""}</p>
+          <p className="compare-kicker">On track for grade level</p>
           <h2>{childName} · Grade {grade}</h2>
         </div>
         <span className={`pace pace-${pace.tone}`}>{pace.text}</span>
       </header>
-      {example && <span className="example-pill">Example data</span>}
+      {example && <p className="example-pill">Example data</p>}
       <p className="compare-note">{HONESTY_NOTE}</p>
       <div className="compare-bars">
         <article className="compare-row">
@@ -53,7 +53,7 @@ export function ComparisonTracker({
             <b>{view.expected} of {view.total}</b>
           </div>
           <div className="compare-track" aria-hidden="true"><div className="amber" style={{ width: `${Math.round(view.expectedShare * 100)}%` }} /></div>
-          <p>Saige&apos;s pacing assumption: the share of {PACING_YEAR.label} that has passed. Not a published test figure.</p>
+          <p>Based on how far we are into the school year.</p>
         </article>
       </div>
       <p className="compare-growth">
@@ -72,11 +72,8 @@ export function ComparisonTracker({
       <details className="benchmark-panel" onToggle={(event) => { if (event.currentTarget.open) track("benchmarks_opened"); }}>
         <summary>See public benchmarks</summary>
         <p className="compare-note">{NAEP_GRADE_NOTE}</p>
-        <h3>Nation</h3>
-        <Sentences figures={figuresFor("nation", grade)} empty="NAEP tests grades 4 and 8 only. Data not available for this grade." />
-        <h3>Florida</h3>
-        <Sentences figures={figuresFor("florida", grade)} empty="Data not available. FAST Mathematics PM3 in the 2026 packet starts at grade 3." />
-        <h3>School district</h3>
+        <BenchmarkSentence place="nation" grade={grade} />
+        <BenchmarkSentence place="florida" grade={grade} />
         <label className="compare-select">
           <span>District</span>
           <select value={district} onChange={(event) => setDistrict(event.target.value as typeof district)}>
@@ -85,33 +82,20 @@ export function ComparisonTracker({
           </select>
         </label>
         {district === "other" ? (
-          <p className="compare-missing">Data not available for other districts. Miami-Dade, Broward, and Palm Beach are the districts with a published figure.</p>
+          <p className="compare-sentence">Another district: data not available. Miami-Dade, Broward, and Palm Beach are the districts with a published figure.</p>
         ) : (
-          <Sentences figures={figuresFor("district", grade, district)} empty="Data not available for this grade." />
+          <BenchmarkSentence place="district" grade={grade} district={district} />
         )}
       </details>
     </section>
   );
 }
 
-function Sentences({ figures, empty }: { figures: PublicFigure[]; empty: string }) {
-  const known = figures.filter((figure) => figure.percent !== null);
-  if (known.length === 0) {
-    const source = figures[0];
-    return (
-      <p className="compare-missing">
-        Data not available. {empty}
-        {source ? <> <a href={source.sourceUrl}>{source.sourceName}</a>, {source.year}.</> : null}
-      </p>
-    );
-  }
+function BenchmarkSentence({ place, grade, district }: { place: "nation" | "florida" | "district"; grade: number; district?: string }) {
+  const line = benchmarkLine(place, grade, district);
   return (
-    <div>
-      {known.map((figure) => (
-        <p key={figure.id} className="compare-sentence">
-          {figure.year}: {figure.percent}% {figure.label}. {figure.note} Source: <a href={figure.sourceUrl}>{figure.sourceName}</a>.
-        </p>
-      ))}
-    </div>
+    <p className="compare-sentence">
+      {line.text} Source: <a href={line.sourceUrl}>{line.sourceLabel}</a>.
+    </p>
   );
 }

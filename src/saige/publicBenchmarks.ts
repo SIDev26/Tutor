@@ -166,3 +166,71 @@ export function figuresFor(place: PublicFigure["place"], grade: number, district
     return true;
   });
 }
+
+export type BenchmarkLine = { text: string; sourceLabel: string; sourceUrl: string };
+
+function gradeWord(grade: number): string {
+  if (grade === 2) return "2nd";
+  if (grade === 3) return "3rd";
+  return `${grade}th`;
+}
+
+function districtSourceLabel(district: string): string {
+  if (district === "Broward") return "Broward County appendix to the FLDOE release";
+  return "Palm Beach County summary of the FLDOE release";
+}
+
+/** One parent-facing sentence for a place. The source link stays separate. */
+export function benchmarkLine(place: PublicFigure["place"], grade: number, district?: string): BenchmarkLine {
+  const figures = figuresFor(place, grade, district);
+  const year = figures[0]?.year ?? "";
+  const sourceUrl = figures.find((figure) => figure.percent !== null)?.sourceUrl ?? figures[0]?.sourceUrl ?? "";
+
+  if (place === "nation") {
+    const proficient = figures.find((figure) => figure.label.includes("Proficient") && figure.percent !== null);
+    const basic = figures.find((figure) => figure.label.includes("Basic") && figure.percent !== null);
+    if (proficient && basic) {
+      return {
+        text: `Nation, ${proficient.year}: ${proficient.percent}% of ${gradeWord(grade)} graders scored at or above NAEP Proficient (${basic.percent}% at or above Basic).`,
+        sourceLabel: "NCES",
+        sourceUrl: proficient.sourceUrl,
+      };
+    }
+    return {
+      text: `Nation, ${year}: data not available. NAEP tests grades 4 and 8 only.`,
+      sourceLabel: "NCES",
+      sourceUrl,
+    };
+  }
+
+  if (place === "florida") {
+    const known = figures.find((figure) => figure.percent !== null);
+    if (!known) {
+      return {
+        text: `Florida, ${year}: data not available. FAST math in this release starts at grade 3.`,
+        sourceLabel: "FLDOE",
+        sourceUrl,
+      };
+    }
+    return {
+      text: `Florida, ${known.year}: ${known.percent}% of ${gradeWord(grade)} graders scored at grade level (Level 3+) on FAST math.`,
+      sourceLabel: "FLDOE",
+      sourceUrl: known.sourceUrl,
+    };
+  }
+
+  const name = district ?? "This district";
+  const known = figures.find((figure) => figure.percent !== null);
+  if (!known) {
+    return {
+      text: `${name}: data not available.`,
+      sourceLabel: districtSourceLabel(name),
+      sourceUrl,
+    };
+  }
+  return {
+    text: `${name}, ${known.year}: ${known.percent}% at grade level on FAST math.`,
+    sourceLabel: districtSourceLabel(name),
+    sourceUrl: known.sourceUrl,
+  };
+}

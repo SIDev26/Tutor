@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { answersMatch } from "../src/saige/answers";
 import { gradeMasteryView, paceLabel } from "../src/saige/comparison";
 import { heroVariant } from "../src/saige/hero";
-import { PUBLIC_FIGURES } from "../src/saige/publicBenchmarks";
+import { PUBLIC_FIGURES, benchmarkLine } from "../src/saige/publicBenchmarks";
 import { BENCHMARKS, K1_PROBE, benchmarksForGrade } from "../src/saige/benchmarks";
 import { k1GapFound, nextDiagnosticItem } from "../src/saige/diagnostic";
 import { templateCount } from "../src/saige/items";
@@ -135,6 +135,18 @@ describe("published comparison figures", () => {
     for (const figure of miami) {
       expect(figure.sourceName.toLowerCase()).toContain("secondary summary");
     }
+    expect(benchmarkLine("nation", 4).text).toBe(
+      "Nation, 2024: 39% of 4th graders scored at or above NAEP Proficient (76% at or above Basic).",
+    );
+    expect(benchmarkLine("nation", 4).sourceLabel).toBe("NCES");
+    expect(benchmarkLine("florida", 4).text).toBe(
+      "Florida, 2025-26: 65% of 4th graders scored at grade level (Level 3+) on FAST math.",
+    );
+    expect(benchmarkLine("district", 4, "Miami-Dade").text).toBe(
+      "Miami-Dade, 2025-26: 71% at grade level on FAST math.",
+    );
+    expect(benchmarkLine("district", 4, "Miami-Dade").sourceLabel).toBe("Palm Beach County summary of the FLDOE release");
+    expect(benchmarkLine("nation", 4).text).not.toMatch(/snapshot text|grade table lists/i);
   });
 
   it("defaults the hero to the placement check and keeps the pace label off red", () => {
