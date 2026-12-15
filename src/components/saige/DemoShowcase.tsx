@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { ComparisonTracker } from "@/components/saige/ComparisonTracker";
+import { DemoCompare } from "@/components/saige/DemoCompare";
+import { DemoParentDashboard } from "@/components/saige/DemoParentDashboard";
 import { track } from "@/saige/analytics";
-import { exampleMasteredCodes } from "@/saige/plan";
 
 const DemoPlayer = dynamic(() => import("@/components/saige/DemoPlayer").then((mod) => mod.DemoPlayer), { ssr: false });
 
 const TABS = [
-  { id: "practice", label: "1 · Themed practice" },
-  { id: "progress", label: "2 · Progress and grade level" },
-  { id: "portfolio", label: "3 · Portfolio and weekly note" },
+  { id: "practice", label: "1 · Leo's practice" },
+  { id: "parent", label: "2 · Parent dashboard" },
+  { id: "compare", label: "3 · How Leo compares" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -22,8 +22,15 @@ export function DemoShowcase({ embedded = false }: { embedded?: boolean }) {
 
   useEffect(() => {
     if (embedded) return;
-    const hash = window.location.hash.replace("#", "");
-    if (hash === "practice" || hash === "progress" || hash === "portfolio") setTab(hash);
+    const read = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "practice") setTab("practice");
+      if (hash === "parent" || hash === "progress" || hash === "portfolio") setTab("parent");
+      if (hash === "compare") setTab("compare");
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
   }, [embedded]);
 
   return (
@@ -58,23 +65,8 @@ export function DemoShowcase({ embedded = false }: { embedded?: boolean }) {
           <DemoPlayer />
         )
       )}
-      {tab === "progress" && (
-        <ComparisonTracker
-          childName="Leo"
-          grade={4}
-          masteredCodes={exampleMasteredCodes(4, 14)}
-          startingMastered={6}
-          example
-          today="2026-12-14"
-        />
-      )}
-      {tab === "portfolio" && (
-        <article className="card demo-card">
-          <h2>Florida portfolio and Weekly Mastery Note</h2>
-          <p>A two-minute parent note and a home-education portfolio summary. Example data. It prints in black and white.</p>
-          <Link className="btn" href="/demo/note">Open the note and portfolio</Link>
-        </article>
-      )}
+      {tab === "parent" && <DemoParentDashboard compareHref={embedded ? "/demo#compare" : "#compare"} />}
+      {tab === "compare" && <DemoCompare />}
     </section>
   );
 }

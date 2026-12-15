@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { answersMatch } from "../src/saige/answers";
 import { gradeMasteryView, paceLabel } from "../src/saige/comparison";
 import { heroVariant } from "../src/saige/hero";
+import { averageNumberCorrect, NAEP_COMPARE_LABEL, NAEP_RELEASED_ITEMS } from "../src/demo/naepReleasedItems";
 import { PUBLIC_FIGURES, benchmarkLine } from "../src/saige/publicBenchmarks";
 import { BENCHMARKS, K1_PROBE, benchmarksForGrade } from "../src/saige/benchmarks";
 import { k1GapFound, nextDiagnosticItem } from "../src/saige/diagnostic";
@@ -201,17 +202,54 @@ describe("child safety checks", () => {
     expect(css).toMatch(/\.child-shell\s*\{[^}]*font-size:\s*18px/);
   });
 
-  it("keeps public benchmarks collapsed and off the demo's first view", () => {
+  it("keeps public benchmarks collapsed on the parent app and off the demo's first view", () => {
     const tracker = readFileSync("src/components/saige/ComparisonTracker.tsx", "utf8");
     expect(tracker).toContain("<details");
     expect(tracker).not.toMatch(/<details[^>]*\bopen\b/);
     expect(tracker).not.toMatch(/#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i);
     const demo = readFileSync("src/components/saige/DemoShowcase.tsx", "utf8");
+    expect(demo).toContain("1 · Leo's practice");
+    expect(demo).toContain("2 · Parent dashboard");
+    expect(demo).toContain("3 · How Leo compares");
     expect(demo).toContain('useState<TabId>("practice")');
-    expect(demo).toContain('tab === "progress"');
-    expect(demo).toContain("Progress and grade level");
-    const first = demo.slice(0, demo.indexOf('tab === "progress"'));
-    expect(first).not.toContain("<ComparisonTracker");
+    expect(demo).not.toContain("See public benchmarks");
+    expect(demo).not.toContain("ComparisonTracker");
+    const dash = readFileSync("src/components/saige/DemoParentDashboard.tsx", "utf8");
+    expect(dash).toContain("See how Leo compares");
+    expect(dash).toContain("Above grade level");
+    expect(dash).toContain("At grade level");
+    expect(dash).toContain("Still building");
+    expect(dash).not.toContain("Context, not a rank");
+    expect(dash).not.toContain("Same questions, compared");
+    expect(dash).not.toMatch(/\b71%/);
+    expect(dash).not.toMatch(/#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i);
+    const compare = readFileSync("src/components/saige/DemoCompare.tsx", "utf8");
+    expect(compare).toContain("Same questions, compared");
+    expect(compare).toContain("Context, not a rank");
+    expect(compare).toContain("NAEP_COMPARE_LABEL");
+    expect(NAEP_COMPARE_LABEL).toBe(
+      "Leo is an example child. Comparison uses released NAEP questions and published results for the same questions. Not an official NAEP score or a percentile rank.",
+    );
+    expect(compare).toContain("fast-state-g4");
+    expect(compare).toContain("naep-g4-proficient");
+    expect(compare).toContain("TODO: Miami-Dade");
+    expect(compare).not.toMatch(/\b71%/);
+    expect(compare).not.toMatch(/#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i);
+    expect(NAEP_RELEASED_ITEMS).toHaveLength(4);
+    const sum = (place: "nationalPublic" | "florida" | "miamiDade") =>
+      NAEP_RELEASED_ITEMS.reduce((total, item) => total + item.percentCorrect[place], 0);
+    expect(sum("nationalPublic")).toBe(55 + 36 + 87 + 75);
+    expect(sum("florida")).toBe(27 + 41 + 94 + 78);
+    expect(sum("miamiDade")).toBe(28 + 46 + 94 + 82);
+    expect(averageNumberCorrect("nationalPublic")).toBe(sum("nationalPublic") / 100);
+    expect(averageNumberCorrect("florida")).toBe(sum("florida") / 100);
+    expect(averageNumberCorrect("miamiDade")).toBe(sum("miamiDade") / 100);
+    for (const item of NAEP_RELEASED_ITEMS) {
+      expect(item.sourceUrl).toContain("nationsreportcard.gov/nqt/");
+      expect(item.percentCorrect.nationalPublic).toBeGreaterThan(0);
+      expect(item.percentCorrect.florida).toBeGreaterThan(0);
+      expect(item.percentCorrect.miamiDade).toBeGreaterThan(0);
+    }
   });
 
   it("has no purchase element reachable from child or demo routes", () => {

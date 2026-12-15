@@ -962,6 +962,26 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .world-work .choice { min-height: 48px; }
 .world-collect { margin: 8px 0 16px; padding-left: 1.2rem; font-size: 18px; }
 .voice-debug { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #525e6f; }
+.parent-dash { display: grid; gap: 16px; }
+.dash-block { padding: 18px; }
+.dash-block h2 { margin: 0 0 8px; font-size: 28px; }
+.dash-range, .dash-note { margin: 0; color: var(--muted); }
+.standard-list, .context-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.standard-list li { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.standard-list span, .context-list { color: var(--muted); }
+.level { font-style: normal; font-weight: 700; border-radius: 999px; padding: 4px 10px; }
+.level.at, .level.above { background: var(--blue-soft); color: var(--primary); }
+.level.building { background: #fff2d8; color: #8a4b08; }
+.context-list a { font-weight: 700; }
+.dash-link { margin: 12px 0 0; }
+.dash-link a { font-weight: 700; }
+.compare-label { margin: 0 0 12px; font-weight: 700; }
+.naep-preview { display: grid; gap: 12px; margin-top: 12px; }
+.naep-question { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 16px; color: #1c222b; }
+.naep-prompt, .naep-write { margin: 6px 0 0; font-size: 18px; line-height: 1.4; }
+.naep-choices { margin: 10px 0 0; padding: 0; list-style: none; font-size: 18px; display: grid; gap: 8px; }
+.naep-choices li { min-height: 44px; display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 12px; background: #fff; }
+.naep-choices b { color: var(--primary); }
 @media (prefers-reduced-motion: reduce) {
   .world-celebrate { animation: none; }
 }
