@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { BrandLockup } from "@/components/BrandLockup";
 import { readParent } from "@/server/auth";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,7 @@ export default async function ParentLayout({ children }: { children: React.React
     <div>
       <header className="site-header no-print">
         <div className="header-inner">
-          <a className="brand" href="/parent">Beacon</a>
+          <BrandLockup href="/parent" />
           <div className="header-actions text-sm">
             <span className="text-[var(--muted)]">{parent.name}</span>
             {parent.role === "ADMIN" && <a className="underline" href="/admin">Admin</a>}

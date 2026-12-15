@@ -23,8 +23,8 @@ Read [docs/README.md](README.md) before you change anything.
 
 The apps are not on `main` yet.
 
-- Beacon Math is pull request [#1](https://github.com/SIDev26/Tutor/pull/1), branch `cursor/beacon-math-mvp-c73d`. Its README on that branch explains how to run it.
-- The K-5 Tutor demo is pull request [#2](https://github.com/SIDev26/Tutor/pull/2), branch `cursor/k5-tutor-demo-761a`, folder `k5-tutor-demo/`.
+- The earlier MVP pull request [#1](https://github.com/SIDev26/Tutor/pull/1) is merged. Its branch has been removed. The app in this repo is Saige.
+- The earlier K-5 Tutor prototype, pull request [#2](https://github.com/SIDev26/Tutor/pull/2), was removed on December 15, 2026, along with its folder and deployment. The no-login example is `/demo` in Saige.
 
 Start new work from an up-to-date `main` unless Jamie asks you to continue one of those branches.
 
@@ -97,4 +97,4 @@ If you are unsure whether a product claim is true in the code, mark it **Inferre
 
 ## 6. Secrets
 
-Do not commit `.env` files, tokens, API keys, or real passwords. Beacon Math’s `.env.example` on its branch uses placeholders. The seeded demo passwords in that app’s README are for local development only. Do not copy them into a new file, and do not reuse them anywhere real.
+Do not commit `.env` files, tokens, API keys, or real passwords. Saige’s `.env.example` uses placeholders. The seeded demo passwords in the README are for local development only. Do not copy them into a new file, and do not reuse them anywhere real.

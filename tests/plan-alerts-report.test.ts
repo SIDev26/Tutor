@@ -126,10 +126,10 @@ describe("review spacing", () => {
 
 describe("pdf export", () => {
   it("produces a PDF document", () => {
-    const bytes = textPdf(["Beacon Math record", "Child: Sam", "Grade: 2"]);
+    const bytes = textPdf(["Saige record", "Child: Sam", "Grade: 2"]);
     const text = new TextDecoder().decode(bytes);
     expect(text.startsWith("%PDF-1.4")).toBe(true);
-    expect(text).toContain("Beacon Math record");
+    expect(text).toContain("Saige record");
     expect(text.trimEnd().endsWith("%%EOF")).toBe(true);
   });
 });

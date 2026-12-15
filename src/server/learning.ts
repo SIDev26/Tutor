@@ -19,6 +19,8 @@ import {
   type SkillMasterySnapshot,
 } from "@/lib/selection";
 import { formatWhen } from "@/lib/labels";
+import { missStreakFrom, shouldEnterCalm } from "@/lib/calm";
+import { themeFor, themeStem } from "@/lib/interest";
 import { prisma } from "@/server/db";
 
 const nodes = skillNodes();
@@ -195,12 +197,27 @@ function remainingSec(startedAt: Date, limitSec: number, now = new Date()) {
   return Math.max(0, Math.ceil(limitSec - (now.getTime() - startedAt.getTime()) / 1000));
 }
 
-function publicQuestion(attempt: Attempt, answered: number, maxItems: number | null, kind: string) {
+function publicQuestion(
+  attempt: Attempt,
+  answered: number,
+  maxItems: number | null,
+  kind: string,
+  child: { nickname: string; grade: number; interest: string },
+) {
   const choices = JSON.parse(attempt.choicesJson) as StoredChoice[];
   const skill = skillById(attempt.skillId);
+  const themed = themeStem(attempt.stem, child.interest, child.nickname);
+  const theme = themeFor(child.interest);
   return {
     attemptId: attempt.id,
-    stem: attempt.stem,
+    stem: themed.stem,
+    hint: themed.hint,
+    fractions: themed.fractions,
+    themeId: theme.id,
+    themeName: theme.name,
+    scene: themed.scene,
+    calmRetry: attempt.reason === "calm",
+    grade: child.grade,
     skillId: attempt.skillId,
     skillTitle: skill?.kidTitle ?? attempt.skillId,
     kidIntro: skill?.kidIntro ?? "",
@@ -391,7 +408,7 @@ export async function currentQuestion(sessionId: string) {
       mode: "question" as const,
       nickname: session.child.nickname,
       remainingSec: remaining,
-      ...publicQuestion(pending, answered.length, session.maxItems, session.kind),
+      ...publicQuestion(pending, answered.length, session.maxItems, session.kind, session.child),
     };
   }
 
@@ -427,7 +444,7 @@ export async function currentQuestion(sessionId: string) {
       mode: "question" as const,
       nickname: session.child.nickname,
       remainingSec: remaining,
-      ...publicQuestion(created, answered.length, session.maxItems, session.kind),
+      ...publicQuestion(created, answered.length, session.maxItems, session.kind, session.child),
     };
   }
 
@@ -459,7 +476,7 @@ export async function currentQuestion(sessionId: string) {
     mode: "question" as const,
     nickname: session.child.nickname,
     remainingSec: remaining,
-    ...publicQuestion(created, answered.length, session.maxItems, session.kind),
+    ...publicQuestion(created, answered.length, session.maxItems, session.kind, session.child),
   };
 }
 
@@ -483,7 +500,7 @@ export async function answerAttempt(input: {
   if (!attempt) throw new LearningError("Question not found.", 404);
   const choices = JSON.parse(attempt.choicesJson) as StoredChoice[];
   if (attempt.answeredAt) {
-    return feedbackPayload(attempt, choices);
+    return feedbackPayload(attempt, choices, await sessionMissStreak(input.sessionId));
   }
   const selected = choices.find((choice) => choice.id === input.choiceId);
   if (!selected) throw new LearningError("Choose one of the answers.");
@@ -500,7 +517,29 @@ export async function answerAttempt(input: {
         responseMs: input.responseMs ?? null,
       },
     });
-    return feedbackPayload(saved, choices);
+    return feedbackPayload(saved, choices, await sessionMissStreak(input.sessionId));
+  }
+
+  const calmMiss = attempt.reason === "calm" && !selected.correct;
+  if (calmMiss) {
+    const held = await prisma.skillState.findUnique({
+      where: { childId_skillId: { childId: attempt.childId, skillId: attempt.skillId } },
+    });
+    const before = held?.pMastery ?? DEFAULT_BKT.pL0;
+    const saved = await prisma.attempt.update({
+      where: { id: attempt.id },
+      data: {
+        selectedChoiceId: selected.id,
+        correct: false,
+        misconception: selected.misconception,
+        explanation: selected.explanation,
+        pMasteryBefore: before,
+        pMasteryAfter: before,
+        answeredAt: new Date(),
+        responseMs: input.responseMs ?? null,
+      },
+    });
+    return feedbackPayload(saved, choices, await sessionMissStreak(input.sessionId));
   }
 
   const existing = await prisma.skillState.findUnique({
@@ -614,18 +653,67 @@ export async function answerAttempt(input: {
     }
   }
   await scanStallAlerts(attempt.childId);
-  return feedbackPayload(saved, choices);
+  return feedbackPayload(saved, choices, await sessionMissStreak(input.sessionId));
 }
 
-function feedbackPayload(attempt: Attempt, choices: StoredChoice[]) {
+async function sessionMissStreak(sessionId: string) {
+  const recent = await prisma.attempt.findMany({
+    where: { sessionId, answeredAt: { not: null } },
+    orderBy: { answeredAt: "desc" },
+    take: 8,
+    select: { correct: true },
+  });
+  return missStreakFrom(recent.map((row) => Boolean(row.correct)));
+}
+
+function feedbackPayload(attempt: Attempt, choices: StoredChoice[], missStreak: number) {
+  const correct = Boolean(attempt.correct);
   return {
     attemptId: attempt.id,
-    correct: Boolean(attempt.correct),
+    correct,
     explanation: attempt.explanation,
     correctChoiceId: attempt.correctChoiceId,
     selectedChoiceId: attempt.selectedChoiceId,
     choices: choices.map((choice) => ({ id: choice.id, text: choice.text })),
+    missStreak,
+    enterCalm: shouldEnterCalm(missStreak) && !correct,
   };
+}
+
+export async function retrySameItem(sessionId: string, attemptId: string, reason: "retry" | "calm" = "calm") {
+  const session = await prisma.learningSession.findUnique({ where: { id: sessionId } });
+  if (!session || session.status !== "ACTIVE") {
+    throw new LearningError("This session is over.", 409);
+  }
+  if (session.kind !== "PRACTICE") {
+    throw new LearningError("The next question is ready.");
+  }
+  if (remainingSec(session.startedAt, session.limitSec) <= 0) {
+    await finishSession(session.id);
+    throw new LearningError("Time is up.", 409);
+  }
+  const pending = await prisma.attempt.findFirst({ where: { sessionId, answeredAt: null } });
+  if (pending) return pending;
+  const source = await prisma.attempt.findFirst({ where: { id: attemptId, sessionId } });
+  if (!source || !source.answeredAt || source.correct !== false) {
+    throw new LearningError("That problem is not ready to try again.");
+  }
+  if (source.reason === "calm" || (reason === "retry" && source.reason === "retry")) {
+    throw new LearningError("We'll practice this again later.");
+  }
+  return prisma.attempt.create({
+    data: {
+      childId: source.childId,
+      sessionId,
+      skillId: source.skillId,
+      templateKey: source.templateKey,
+      reason,
+      stem: source.stem,
+      choicesJson: source.choicesJson,
+      correctChoiceId: source.correctChoiceId,
+      difficulty: source.difficulty,
+    },
+  });
 }
 
 export type SkillView = SkillDef & {
@@ -706,13 +794,14 @@ async function weekStats(childId: string, now = new Date()) {
     minutes: Math.round(seconds / 60),
     answered: attempts.length,
     correct,
+    sessions: sessions.length,
   };
 }
 
 export async function weeklyReportFor(childId: string, now = new Date()): Promise<{
   child: { nickname: string; grade: number };
   report: WeeklyReport;
-  stats: { minutes: number; answered: number; correct: number; from: Date; to: Date };
+  stats: { minutes: number; answered: number; correct: number; sessions: number; from: Date; to: Date };
 } | null> {
   const child = await prisma.child.findUnique({ where: { id: childId } });
   if (!child) return null;

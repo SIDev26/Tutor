@@ -1,12 +1,14 @@
 # Tutor
 
-Shared repo for the K–5 bilingual math tutor (working names **SnugMath** and **Beacon Math**).
+Shared repo for **Saige**, a K–5 math mastery tutor for Florida home-education families. Tagline: “Small steps. Real understanding.”
 
-The product code is on open pull requests. `main` is the place those pull requests land after review. Start at [docs/README.md](docs/README.md).
+Start at [docs/README.md](docs/README.md).
 
-## Beacon Math
+## Saige
 
-Beacon Math is the Next.js app at the repository root: parent accounts, a short diagnostic, mastery practice, and export. It does not show model-written text to children, does not offer chat, and does not call a third-party analytics service. Product context is in [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md). The phone-first demo is a separate app in [k5-tutor-demo/](k5-tutor-demo/).
+Saige is the Next.js app at the repository root: parent accounts, a short diagnostic, mastery practice, a no-login example, a weekly note, and a printable portfolio. It does not show model-written text to children, does not offer chat, and does not call a third-party analytics service. Product context is in [docs/PRODUCT_BRIEF.md](docs/PRODUCT_BRIEF.md).
+
+Open [http://localhost:3000](http://localhost:3000) for the landing page, [http://localhost:3000/demo](http://localhost:3000/demo) for the example (Leo, grade 4, no account).
 
 ### How to run
 

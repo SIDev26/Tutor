@@ -1,7 +1,7 @@
 import { jwtVerify, SignJWT } from "jose";
 
-export const PARENT_COOKIE = "beacon_parent";
-export const CHILD_COOKIE = "beacon_child";
+export const PARENT_COOKIE = "saige_parent";
+export const CHILD_COOKIE = "saige_child";
 
 export type ParentClaims = {
   sub: string;
@@ -29,7 +29,7 @@ export function assertJwtSecret(
   if (env.NODE_ENV === "production") {
     if (!value) {
       throw new Error(
-        "JWT_SECRET is missing. Set JWT_SECRET to a random string of at least 32 characters in the host environment before starting Beacon Math.",
+        "JWT_SECRET is missing. Set JWT_SECRET to a random string of at least 32 characters in the host environment before starting Saige.",
       );
     }
     if (value.length < 32) {

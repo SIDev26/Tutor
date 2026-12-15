@@ -25,7 +25,7 @@ export default async function AdminPage() {
     <>
       <header className="site-header">
         <div className="header-inner">
-          <a className="brand" href="/admin">Beacon admin</a>
+          <a className="brand" href="/admin">Saige admin</a>
           <form method="post" action="/api/auth/logout">
             <button className="btn-quiet" type="submit">Sign out</button>
           </form>

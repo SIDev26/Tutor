@@ -4,7 +4,7 @@
  */
 export function textPdf(lines: string[]): Uint8Array {
   const wrapped = lines.flatMap((line) => wrap(line, 90));
-  const source = wrapped.length > 0 ? wrapped : ["Beacon Math"];
+  const source = wrapped.length > 0 ? wrapped : ["Saige"];
   const pages: string[][] = [];
   for (let i = 0; i < source.length; i += 46) pages.push(source.slice(i, i + 46));
 

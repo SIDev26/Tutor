@@ -55,7 +55,7 @@ let response = await request(cookies, "/api/auth/register", {
   body: JSON.stringify({ name: "Pilot Parent", email, password: "homeschool-demo" }),
 });
 assert(response.status === 200, `register ${response.status}`);
-assert(cookies.has("beacon_parent"), "parent cookie missing after register");
+assert(cookies.has("saige_parent"), "parent cookie missing after register");
 
 response = await request(cookies, "/api/children", {
   method: "POST",
@@ -73,8 +73,8 @@ response = await request(cookies, `/api/children/${childId}/sessions`, {
 });
 const started = await json(response);
 assert(response.status === 200 && started.sessionId, `diagnostic start failed ${response.status}`);
-assert(cookies.has("beacon_child"), "child cookie missing");
-assert(!cookies.has("beacon_parent"), "parent cookie should be cleared in child mode");
+assert(cookies.has("saige_child"), "child cookie missing");
+assert(!cookies.has("saige_parent"), "parent cookie should be cleared in child mode");
 
 const blocked = await request(cookies, `/parent/children/${childId}`);
 assert(blocked.status === 307 || blocked.status === 302, `child mode reached parent page ${blocked.status}`);
@@ -104,8 +104,8 @@ response = await request(cookies, "/api/child-session/unlock", {
   body: JSON.stringify({ password: "homeschool-demo" }),
 });
 assert(response.status === 200, `unlock ${response.status}`);
-assert(cookies.has("beacon_parent"), "parent cookie missing after unlock");
-assert(!cookies.has("beacon_child"), "child cookie still set");
+assert(cookies.has("saige_parent"), "parent cookie missing after unlock");
+assert(!cookies.has("saige_child"), "child cookie still set");
 
 const dashboard = await (await request(cookies, `/parent/children/${childId}`)).text();
 assert(dashboard.includes("Ada"), "dashboard missing child");

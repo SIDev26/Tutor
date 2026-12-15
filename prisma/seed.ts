@@ -11,6 +11,7 @@ import { proposePlan } from "../src/lib/plan";
 import { addDays } from "../src/lib/review";
 import { mulberry32 } from "../src/lib/rng";
 import type { SkillMasterySnapshot } from "../src/lib/selection";
+import { BENCHMARKS } from "../src/saige/benchmarks";
 
 const envPath = fileURLToPath(new URL("../.env", import.meta.url));
 if (existsSync(envPath)) {
@@ -57,21 +58,49 @@ async function main() {
     where: { email: DEMO_ADMIN },
     create: {
       email: DEMO_ADMIN,
-      name: "Beacon Admin",
+      name: "Saige Admin",
       role: "ADMIN",
       passwordHash: await bcrypt.hash("admin-demo-change", 10),
     },
     update: {
-      name: "Beacon Admin",
+      name: "Saige Admin",
       role: "ADMIN",
       passwordHash: await bcrypt.hash("admin-demo-change", 10),
     },
   });
 
+  await seedBenchmarks();
   await ensureChild(parent.id, "Sam", 2);
   const riley = await ensureChild(parent.id, "Riley", 3);
   await seedRiley(riley.id);
   console.log("Seed upserted demo parent, admin, Sam, and Riley. Existing practice was left in place.");
+}
+
+async function seedBenchmarks() {
+  for (const skill of BENCHMARKS) {
+    await prisma.saigeBenchmark.upsert({
+      where: { code: skill.code },
+      create: {
+        code: skill.code,
+        grade: skill.grade,
+        strand: skill.strand,
+        title: skill.title,
+        childTitle: skill.childTitle,
+        phase: skill.phase,
+        family: skill.family,
+        prereqs: skill.prereqs.join(","),
+      },
+      update: {
+        grade: skill.grade,
+        strand: skill.strand,
+        title: skill.title,
+        childTitle: skill.childTitle,
+        phase: skill.phase,
+        family: skill.family,
+        prereqs: skill.prereqs.join(","),
+      },
+    });
+  }
 }
 
 async function ensureChild(parentId: string, nickname: string, grade: number) {

@@ -6,7 +6,7 @@ Work lands on `main` only through a pull request. Jamie ([@SIDev26](https://gith
 
 - Update `main`, then branch from it.
 - Name the branch `yourname/short-topic`, in lowercase. Examples: `jamie/spanish-placement`, `alex/migration-history`.
-- Cloud agents in this repo have used a `cursor/` prefix (`cursor/beacon-math-mvp-c73d`). That prefix is fine for an agent. People use `name/topic`.
+- Cloud agents in this repo use a `cursor/` prefix (`cursor/short-topic`). People use `name/topic`.
 - One topic per branch. A pull request that mixes a product change, a rename, and a docs rewrite is too big.
 
 ## Pull requests

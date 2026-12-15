@@ -11,6 +11,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  if (pathname.startsWith("/api/saige")) {
+    if (!child) return NextResponse.json({ error: "No child session." }, { status: 401 });
+    return NextResponse.next();
+  }
+
   if (pathname.startsWith("/api/child-session")) {
     if (!child) return NextResponse.json({ error: "No child session." }, { status: 401 });
     return NextResponse.next();

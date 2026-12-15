@@ -27,7 +27,7 @@ describe("JWT secret", () => {
 
 describe("auth cookies", () => {
   it("marks cookies Secure in production and on https app URLs", () => {
-    expect(cookieSecure({ NODE_ENV: "production", NEXT_PUBLIC_APP_URL: "https://beacon.example" })).toBe(
+    expect(cookieSecure({ NODE_ENV: "production", NEXT_PUBLIC_APP_URL: "https://saige.example" })).toBe(
       true,
     );
     expect(cookieSecure({ NODE_ENV: "development", NEXT_PUBLIC_APP_URL: "https://preview.example" })).toBe(

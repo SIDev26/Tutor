@@ -3,17 +3,23 @@ import { PublicHeader } from "@/components/PublicHeader";
 export default async function RegisterPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
   const params = await searchParams;
+  const next = params.next === "placement" || params.next === "trial" ? params.next : "";
   return (
     <>
       <PublicHeader />
       <main className="auth-main">
         <h1>Create the parent account</h1>
-        <p className="lede">This login is yours. You will add each child as a profile with a nickname and grade only.</p>
+        <p className="lede">
+          {next === "placement"
+            ? "This login is yours. Next you add your child, then start the free placement check."
+            : "This login is yours. You will add each child as a profile with a nickname and grade only. No card is collected."}
+        </p>
         {params.error && <p className="note mt-4">{params.error}</p>}
         <form className="card grid gap-4" method="post" action="/api/auth/register">
+          {next ? <input type="hidden" name="next" value={next} /> : null}
           <label className="field">
             <span>Your name</span>
             <input name="name" autoComplete="name" required />

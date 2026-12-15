@@ -26,13 +26,107 @@ model Child {
   parent       User              @relation(fields: [parentId], references: [id], onDelete: Cascade)
   nickname     String
   grade        Int
+  /// sports | space | gaming | movies. Changes the story, not the math.
+  interest     String            @default("sports")
   dailyMinutes Int               @default(15)
+  /// Monday=1 … Sunday=7. Default Monday–Friday.
+  practiceDays Int               @default(31)
+  calmEnabled  Boolean           @default(true)
+  readAloud    Boolean           @default(false)
+  /// Grade-level skills mastered when the placement check finished. Null until then.
+  startingMastered Int?
   createdAt    DateTime          @default(now())
   states       SkillState[]
   attempts     Attempt[]
   sessions     LearningSession[]
   plans        LearningPlan[]
   alerts       Alert[]
+  saigeSessions SaigeSession[]
+  saigeProgress SaigeProgress[]
+  collectibles  SaigeCollectible[]
+  streak        SaigeStreak?
+}
+
+/// Florida B.E.S.T. benchmark. Additive table; legacy tables stay for the current production app.
+model SaigeBenchmark {
+  code       String   @id
+  grade      Int
+  strand     String
+  title      String
+  childTitle String
+  phase      String
+  family     String
+  prereqs    String   @default("")
+  progress   SaigeProgress[]
+}
+
+model SaigeSession {
+  id              String   @id @default(cuid())
+  childId         String
+  child           Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  kind            String
+  plannedMinutes  Int
+  status          String   @default("ACTIVE")
+  startedAt       DateTime @default(now())
+  endedAt         DateTime?
+  answers         SaigeAnswer[]
+
+  @@index([childId, status])
+}
+
+model SaigeAnswer {
+  id         String   @id @default(cuid())
+  sessionId  String
+  session    SaigeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  childId    String
+  skillCode  String
+  level      String
+  itemType   String   @default("multiple_choice")
+  prompt     String
+  choicesJson String  @default("[]")
+  visualJson String   @default("{}")
+  answer     String
+  given      String?
+  correct    Boolean?
+  hintsUsed  Int      @default(0)
+  themed     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([childId, skillCode])
+}
+
+model SaigeProgress {
+  id            String    @id @default(cuid())
+  childId       String
+  child         Child     @relation(fields: [childId], references: [id], onDelete: Cascade)
+  skillCode     String
+  skill         SaigeBenchmark @relation(fields: [skillCode], references: [code])
+  state         String    @default("NOT_STARTED")
+  criteriaMetAt DateTime?
+  masteredAt    DateTime?
+  nextReviewAt  DateTime?
+  reviewIndex   Int       @default(0)
+
+  @@unique([childId, skillCode])
+}
+
+model SaigeCollectible {
+  id        String   @id @default(cuid())
+  childId   String
+  child     Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  skillCode String
+  earnedAt  DateTime @default(now())
+
+  @@unique([childId, skillCode])
+}
+
+model SaigeStreak {
+  childId          String   @id
+  child            Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  current          Int      @default(0)
+  best             Int      @default(0)
+  freezesAvailable Int      @default(2)
+  lastCountedDate  String?
 }
 
 model SkillState {

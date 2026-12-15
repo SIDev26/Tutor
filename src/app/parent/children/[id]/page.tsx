@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { DOMAIN_LABEL, DOMAIN_ORDER } from "@/content/skills";
 import { confidencePercent, statusLabel } from "@/lib/labels";
+import { PlacementStartForm } from "@/components/saige/PlacementStartForm";
+import { worldIdFor, WORLD_CHOICES } from "@/lib/interest";
 import { readParent } from "@/server/auth";
 import { childOverview, latestApprovedPlan } from "@/server/learning";
 
@@ -19,7 +21,7 @@ export default async function ChildPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; approved?: string }>;
+  searchParams: Promise<{ error?: string; approved?: string; next?: string }>;
 }) {
   const parent = await readParent();
   if (!parent) redirect("/login");
@@ -41,7 +43,7 @@ export default async function ChildPage({
         </div>
         <div className="no-print flex flex-wrap gap-2">
           <Link className="btn-quiet" href={`/parent/children/${id}/plan`}>Plan</Link>
-          <Link className="btn-quiet" href={`/parent/children/${id}/report`}>Weekly report</Link>
+          <Link className="btn-quiet" href={`/parent/children/${id}/report`}>Weekly note</Link>
           <Link className="btn-quiet" href={`/parent/children/${id}/record`}>Portfolio</Link>
         </div>
       </div>
@@ -73,22 +75,16 @@ export default async function ChildPage({
               : `${week.minutes} minutes · ${week.answered} questions · ${accuracy}% correct`}
           </p>
           <div className="no-print mt-4 flex flex-wrap gap-2">
-            <form method="post" action={`/api/children/${id}/sessions`}>
-              <input type="hidden" name="kind" value="DIAGNOSTIC" />
-              <button className="btn" type="submit">Start diagnostic</button>
+            <PlacementStartForm action={`/api/children/${id}/saige`} primary={query.next === "placement"} />
+            <form method="post" action={`/api/children/${id}/saige`}>
+              <input type="hidden" name="kind" value="DAILY" />
+              <button className="btn" type="submit">Start today&apos;s session</button>
             </form>
-            {approved ? (
-              <form method="post" action={`/api/children/${id}/sessions`}>
-                <input type="hidden" name="kind" value="PRACTICE" />
-                <button className="btn" type="submit">Start practice</button>
-              </form>
-            ) : (
-              <Link className="btn" href={`/parent/children/${id}/plan`}>Approve a plan first</Link>
-            )}
           </div>
           <p className="mt-3 text-sm text-[var(--muted)]">
             Starting a session locks this browser into child mode until you enter your password.
-            Diagnostic is about 10 questions. Practice runs {child.dailyMinutes} minutes.
+            The placement check takes under 15 minutes. Practice runs {child.dailyMinutes} minutes
+            in the {WORLD_CHOICES.find((choice) => choice.id === worldIdFor(child.interest))?.name} world. Word problems change the story, not the math.
           </p>
         </article>
         <article className="card p-5">
@@ -141,6 +137,23 @@ export default async function ChildPage({
           </div>
         </section>
       ))}
+
+      <section className="card no-print p-5">
+        <h2 className="font-serif text-2xl">Interest theme</h2>
+        <p className="mt-2 text-[var(--muted)]">Tennis, Space, or Animals. The story changes. The numbers stay the same.</p>
+        <form className="mt-3 flex flex-wrap items-end gap-3" method="post" action={`/api/children/${id}`}>
+          <input type="hidden" name="intent" value="interest" />
+          <label className="field">
+            <span>Theme</span>
+            <select name="interest" defaultValue={worldIdFor(child.interest)}>
+              <option value="tennis">Tennis</option>
+              <option value="space">Space</option>
+              <option value="animals">Animals</option>
+            </select>
+          </label>
+          <button className="btn" type="submit">Save theme</button>
+        </form>
+      </section>
 
       <section className="card no-print p-5">
         <h2 className="font-serif text-2xl">Session length</h2>

@@ -1,182 +1,93 @@
 import Link from "next/link";
+import { HeroActions } from "@/components/saige/HeroActions";
+import { HeroPreview } from "@/components/saige/HeroPreview";
+import { DemoShowcase } from "@/components/saige/DemoShowcase";
 import { PublicHeader } from "@/components/PublicHeader";
+import { TrustBanner } from "@/components/TrustBanner";
+import { WORLD_CHOICES } from "@/lib/interest";
+import { heroVariant } from "@/saige/hero";
 
-const week = [
+const steps = [
   {
     n: "01",
-    tile: "tile-blue",
-    icon: "child",
-    text: "You add a child with a nickname and a grade. No child email.",
+    title: "You set the time",
+    text: "Choose 10, 15, or 20 minutes. Add a child with a nickname and a grade. No child email.",
   },
   {
     n: "02",
-    tile: "tile-green",
-    icon: "check",
-    text: "They take a short diagnostic. About ten questions.",
+    title: "A short placement",
+    text: "A free placement check on the Florida B.E.S.T. map for grades 2–5. It finds the starting point.",
   },
   {
     n: "03",
-    tile: "tile-amber",
-    icon: "plan",
-    text: "You approve or change the plan. Practice waits for that.",
-  },
-  {
-    n: "04",
-    tile: "tile-blue",
-    icon: "practice",
-    text: "Daily work stays on frontier skills, with review mixed in.",
-  },
-  {
-    n: "05",
-    tile: "tile-green",
-    icon: "record",
-    text: "You get a plain weekly note, alerts, and a portfolio export.",
+    title: "A two-minute note",
+    text: "Each week: sessions, problems, time, and which skills are Mastered, Building, or Up next.",
   },
 ] as const;
-
-const points = [
-  {
-    n: "01",
-    tile: "tile-blue",
-    icon: "map",
-    title: "The map",
-    text: "Addition and subtraction with regrouping, place value, multiplication facts, and introductory fractions. About twenty skills, grades 2–4.",
-  },
-  {
-    n: "02",
-    tile: "tile-amber",
-    icon: "mistake",
-    title: "The mistake, named",
-    text: "Wrong answers are tied to a specific mix-up, like skipping a trade of ten or flipping a fraction. The child sees a short written explanation.",
-  },
-  {
-    n: "03",
-    tile: "tile-green",
-    icon: "folder",
-    title: "The record is yours",
-    text: "No third-party analytics. Delete a child's record when you want. Export CSV or a printable PDF for a homeschool portfolio.",
-  },
-] as const;
-
-function Icon({ name }: { name: string }) {
-  const common = {
-    width: 26,
-    height: 26,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.75,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  if (name === "child") {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="8" r="3" />
-        <path d="M5 19c1.2-3 3.4-4.5 7-4.5S17.8 16 19 19" />
-      </svg>
-    );
-  }
-  if (name === "check") {
-    return (
-      <svg {...common}>
-        <rect x="5" y="3.5" width="14" height="17" rx="2" />
-        <path d="M8.5 12.5l2.2 2.2 4.8-5" />
-      </svg>
-    );
-  }
-  if (name === "plan") {
-    return (
-      <svg {...common}>
-        <path d="M8 4h8" />
-        <path d="M8 8h8" />
-        <path d="M8 12h5" />
-        <rect x="4" y="2" width="16" height="20" rx="2" />
-      </svg>
-    );
-  }
-  if (name === "practice") {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v4.5l3 2" />
-      </svg>
-    );
-  }
-  if (name === "record") {
-    return (
-      <svg {...common}>
-        <path d="M7 3.5h7l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-10.5A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5z" />
-        <path d="M14 3.5V9h5.5" />
-      </svg>
-    );
-  }
-  if (name === "map") {
-    return (
-      <svg {...common}>
-        <path d="M4 7.5l5-2 6 2 5-2v11l-5 2-6-2-5 2z" />
-        <path d="M9 5.5v11" />
-        <path d="M15 7.5v11" />
-      </svg>
-    );
-  }
-  if (name === "mistake") {
-    return (
-      <svg {...common}>
-        <path d="M12 4l8 14H4z" />
-        <path d="M12 10v3.5" />
-        <path d="M12 16.5h.01" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...common}>
-      <path d="M4 8.5h6l2 2h8v9H4z" />
-      <path d="M4 8.5V6.8A1.8 1.8 0 0 1 5.8 5H10" />
-    </svg>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14" />
-      <path d="M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 export default function HomePage() {
+  const variant = heroVariant({ env: process.env.NEXT_PUBLIC_HERO_VARIANT });
   return (
     <>
       <PublicHeader />
       <main>
-        <section className="hero">
-          <img
-            className="hero-art"
-            src="/hero-family.png"
-            alt="A parent and child at a table with fraction tiles, a blue notebook, and an apple"
-          />
-          <div className="hero-content">
-            <p className="eyebrow hero-eyebrow">Grades 2–4 · homeschool pilot</p>
-            <h1>
-              A parent decides
-              <br />
-              <span>what gets practiced next.</span>
-            </h1>
-            <p className="hero-copy">
-              Beacon places a child on a short Common Core skill map, then gives 15–20 minutes of
-              practice on the skills that are actually ready. Mastery comes from the attempts, not from a
-              model. Explanations are written ahead of time. Nothing here chats with a child.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn" href="/register">
-                Start a household <Arrow />
-              </Link>
-              <Link className="btn-quiet" href="/login">I already have an account</Link>
+        <section className="hero saige-hero">
+          <div className="hero-grid">
+            <div className="hero-copy-col">
+              <p className="eyebrow hero-eyebrow">K–5 math · Florida home-education</p>
+              <h1>
+                Small steps.
+                <br />
+                <span>Real understanding.</span>
+              </h1>
+              <p className="hero-copy">
+                Saige is a math tutor for Florida home-education families. It finds the gap, practices
+                in calm 10–20 minute sessions, and keeps a record. Florida B.E.S.T. math for grades 2–5, with a quick K–1 gap check built in.
+              </p>
+              <HeroActions envVariant={variant} />
             </div>
+            <HeroPreview />
           </div>
+        </section>
+
+        <section className="demo-band" id="demo">
+          <div className="shell">
+            <div className="section-heading">
+              <h2>Try the demo</h2>
+              <p className="section-lede">Leo, grade 4, is an example. No account, and nothing is saved.</p>
+            </div>
+            <DemoShowcase embedded />
+          </div>
+        </section>
+
+        <section className="shell" id="samples">
+          <div className="section-heading">
+            <h2>What you&apos;ll get</h2>
+            <p className="section-lede">Samples only. Each one is labeled example data.</p>
+          </div>
+          <div className="step-grid three">
+            <article className="card" style={{ padding: 18 }}>
+              <p className="example-pill">Example data</p>
+              <h3>Starting Point report</h3>
+              <p>Leo, grade 4. Secure so far: adding like fractions. Gap to close: multi-digit multiplication. First three skills: MA.4.FR.2.2, MA.4.NSO.2.2, MA.4.NSO.2.4. This is not a test score.</p>
+            </article>
+            <article className="card" style={{ padding: 18 }}>
+              <p className="example-pill">Example data</p>
+              <h3>Weekly Mastery Note</h3>
+              <p>Dec 7–Dec 13, 2026. 5 sessions, 48 problems, 1h 40m. Fractions mastered. Multiplication still building.</p>
+              <Link className="sample-link" href="/demo/note">Open the example note</Link>
+            </article>
+            <article className="card" style={{ padding: 18 }}>
+              <p className="example-pill">Example data</p>
+              <h3>Portfolio PDF</h3>
+              <p>A Florida home-education portfolio summary. Print or save as PDF. It is a practice record, not an evaluation outcome.</p>
+              <Link className="sample-link" href="/demo/note">Open the example portfolio</Link>
+            </article>
+          </div>
+        </section>
+
+        <section className="shell trust-wrap">
+          <TrustBanner />
         </section>
 
         <section className="band-blue">
@@ -184,16 +95,33 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>What a week looks like</h2>
             </div>
-            <div className="step-grid">
-              {week.map((step) => (
+            <div className="step-grid three">
+              {steps.map((step) => (
                 <article className="step" key={step.n}>
                   <div className="step-kicker">
-                    <div className={`step-symbol ${step.tile}`}>
-                      <Icon name={step.icon} />
-                    </div>
                     <span className="step-number">{step.n}</span>
                   </div>
+                  <h3>{step.title}</h3>
                   <p>{step.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="section-wrap">
+            <div className="section-heading">
+              <h2>Chosen worlds</h2>
+              <p className="section-lede">
+                Tennis, Space, or Animals. The story changes. The numbers stay the same.
+              </p>
+            </div>
+            <div className="theme-row">
+              {WORLD_CHOICES.map((theme) => (
+                <article key={theme.id} className="theme-card">
+                  <b>{theme.name}</b>
+                  <span>{theme.scene}</span>
                 </article>
               ))}
             </div>
@@ -203,22 +131,77 @@ export default function HomePage() {
         <section className="band-green">
           <div className="section-wrap">
             <div className="step-grid three">
-              {points.map((point) => (
-                <article className="step" key={point.n}>
-                  <div className="step-kicker">
-                    <div className={`step-symbol ${point.tile}`}>
-                      <Icon name={point.icon} />
-                    </div>
-                    <span className="step-number">{point.n}</span>
-                  </div>
-                  <h3>{point.title}</h3>
-                  <p>{point.text}</p>
-                </article>
-              ))}
+              <article className="step">
+                <h3>Calm Mode</h3>
+                <p>
+                  If a child misses again and again, Saige says “Let’s take a breath and look at it
+                  together,” then walks the same problem one small step at a time. The clock stays hidden.
+                </p>
+              </article>
+              <article className="step">
+                <h3>Mistakes stay amber</h3>
+                <p>
+                  A miss shows “Not yet. Here’s a hint.” Child screens do not use red. Mastered work is
+                  leaf green.
+                </p>
+              </article>
+              <article className="step">
+                <h3>Your portfolio</h3>
+                <p>
+                  Print or save a Florida home-education portfolio summary. It is a practice record, not a
+                  formal evaluation. It prints in black and white.
+                </p>
+              </article>
             </div>
           </div>
         </section>
+
+        <section className="shell" style={{ paddingBottom: 8 }}>
+          <article className="card" style={{ padding: 18 }}>
+            <h2>Kids&apos; Promise</h2>
+            <p>No ads. No AI chat for children. We don&apos;t sell children&apos;s data. No upsells or purchase prompts shown to children.</p>
+            <p><a className="sample-link" href="/pricing">Plans</a></p>
+          </article>
+        </section>
+        <section id="pricing">
+          <div className="section-wrap">
+            <div className="section-heading">
+              <h2>Plans</h2>
+              <p className="section-lede">Start with the free placement check. A paid plan is per child. No card on this page.</p>
+            </div>
+            <div className="price-row">
+              <article className="card price-card">
+                <h3>Free</h3>
+                <p className="price-figure">Placement check</p>
+                <p>The placement check and the gap report.</p>
+                <p><Link className="btn" href="/register?next=placement">Find your child&apos;s starting point</Link></p>
+              </article>
+              <article className="card price-card" style={{ borderColor: "var(--primary)" }}>
+                <p className="proposed-pill">Best value</p>
+                <h3>Saige plan</h3>
+                <p className="price-figure">$399/year</p>
+                <p>About $33.25/month, or $39/month. Per child. Annual saves about two months versus 12 payments of $39 ($468).</p>
+                <p>Daily 15-minute Florida B.E.S.T. math practice in the child&apos;s chosen world, the weekly two-minute parent note with what to tell your child, the parent dashboard with same-question comparisons, and the Florida home-education portfolio.</p>
+                <p><Link className="btn" href="/register?next=placement">Find your child&apos;s starting point</Link></p>
+              </article>
+              <article className="card price-card">
+                <h3>Siblings</h3>
+                <p className="price-figure">$199/year</p>
+                <p>Each additional child, or $19/month.</p>
+                <p><Link className="btn" href="/register?next=placement">Find your child&apos;s starting point</Link></p>
+              </article>
+            </div>
+            <p className="section-lede">Schools and home-education groups: contact us.</p>
+          </div>
+        </section>
       </main>
+      <footer className="site-footer">
+        <div className="shell">
+          <p>Saige · Small steps. Real understanding.</p>
+          <p>Florida B.E.S.T. benchmarks, grades 2–5. Example child: Leo, grade 4.</p>
+          <p><Link href="/our-method">Our method</Link> · <Link href="/pricing">Plans</Link></p>
+        </div>
+      </footer>
     </>
   );
 }

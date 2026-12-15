@@ -1,18 +1,19 @@
 {
-  "name": "beacon-math",
+  "name": "saige",
   "version": "0.1.0",
   "private": true,
-  "description": "Parent-controlled mastery practice for elementary math.",
+  "description": "Saige: small-step math mastery practice for home-education families.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "prisma generate && prisma db push --skip-generate && tsx prisma/seed.ts && next build",
+    "vercel-build": "prisma generate && node scripts/migrate.mjs && tsx prisma/seed.ts && next build",
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "db:push": "prisma db push",
+    "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "setup": "prisma db push && tsx prisma/seed.ts",
+    "setup": "prisma migrate deploy && tsx prisma/seed.ts",
     "postinstall": "prisma generate"
   },
   "prisma": {

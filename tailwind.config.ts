@@ -20,7 +20,7 @@ const config: Config = {
         display: ['"Bricolage Grotesque"', "sans-serif"],
       },
       borderRadius: {
-        beacon: "8px",
+        saige: "8px",
       },
     },
   },
