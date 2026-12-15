@@ -981,14 +981,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .tell-leo { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; }
 .tell-leo li { font-size: 16px; }
-.leo-score { margin: 4px 0 14px; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1.15; }
-.rank-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 14px; }
-.rank-row-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.rank-row-head b { flex: 1; }
-.rank-row-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
-.rank-bar { position: relative; height: 12px; margin-top: 6px; border-radius: 999px; background: var(--blue-soft); overflow: hidden; }
+.leo-score { margin: 8px 0 12px; }
+.leo-score-num { display: block; font-family: var(--font-display); font-size: 48px; font-weight: 800; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.leo-score-sub { display: block; margin-top: 6px; color: var(--muted); font-size: 16px; }
+.rank-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.rank-scan { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rank-scan p { margin: 0; font-variant-numeric: tabular-nums; }
+.rank-scan b { font-variant-numeric: tabular-nums; }
+.rank-chart { margin-top: 4px; }
+.rank-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.rank-plot { position: relative; display: grid; gap: 8px; margin-top: 18px; }
+.rank-track { position: relative; height: 14px; border-radius: 999px; background: var(--blue-soft); overflow: hidden; }
 .rank-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--primary); }
-.rank-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #1c222b; }
+.rank-leo-name { position: absolute; top: -18px; transform: translateX(-50%); font-size: 12px; font-weight: 800; color: #1d8042; }
+.rank-leo-dot { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #1d8042; border: 3px solid #fff; box-shadow: 0 0 0 2px #1d8042; z-index: 1; }
+@media (max-width: 767px) {
+  .leo-score-num { font-size: 40px; }
+  .rank-scan { align-items: flex-start; }
+  .rank-scan em { flex: 0 0 auto; }
+}
 .rank-locked { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .rank-locked li { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #f3f5f8; color: #8b95a3; border-radius: 12px; padding: 10px 12px; }
 .rank-locked b, .rank-locked span { color: #8b95a3; }

@@ -6,14 +6,15 @@ import {
   NAEP_RELEASED_ITEMS,
   averageBand,
   averageNumberCorrect,
+  gapPhrase,
   type AverageBand,
   type NaepJurisdiction,
 } from "@/demo/naepReleasedItems";
 
 const PLACES: { key: NaepJurisdiction; label: string }[] = [
-  { key: "nationalPublic", label: "National public" },
-  { key: "florida", label: "Florida" },
-  { key: "miamiDade", label: "Miami-Dade" },
+  { key: "nationalPublic", label: "National public average" },
+  { key: "florida", label: "Florida average" },
+  { key: "miamiDade", label: "Miami-Dade average" },
 ];
 
 /**
@@ -29,8 +30,8 @@ function published(id: string) {
   return figure;
 }
 
-function ofTotal(value: number) {
-  return `${value.toFixed(2)} of ${NAEP_RELEASED_ITEMS.length}`;
+function shownAverage(value: number) {
+  return value.toFixed(2);
 }
 
 function bandClass(band: AverageBand) {
@@ -50,30 +51,43 @@ export function DemoCompare() {
     <div className="parent-dash">
       <section className="card dash-block" aria-label="How Leo ranks">
         <h2>How Leo ranks</h2>
+        <p className="leo-score">
+          <span className="leo-score-num">Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length}</span>
+          <span className="leo-score-sub">on the quick check</span>
+        </p>
         <p className="compare-label">{NAEP_COMPARE_LABEL}</p>
-        <p className="leo-score">Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} on the quick check</p>
         <ul className="rank-list">
           {PLACES.map((place) => {
             const average = averageNumberCorrect(place.key);
             const band = averageBand(LEO_EXAMPLE_CORRECT, average);
-            const total = NAEP_RELEASED_ITEMS.length;
             return (
-              <li key={place.key}>
-                <div className="rank-row-head">
-                  <b>{place.label}</b>
-                  <span>{ofTotal(average)}</span>
-                  <em className={bandClass(band)}>{band}</em>
-                </div>
-                <div className="rank-bar" aria-hidden="true">
-                  <div className="rank-fill" style={{ width: `${(average / total) * 100}%` }} />
-                  <div className="rank-mark" style={{ left: `${(LEO_EXAMPLE_CORRECT / total) * 100}%` }} />
-                </div>
+              <li key={place.key} className="rank-scan">
+                <p>
+                  {place.label} <b>{shownAverage(average)}</b>
+                  <span> · {gapPhrase(LEO_EXAMPLE_CORRECT, average)}</span>
+                </p>
+                <em className={bandClass(band)}>{band}</em>
               </li>
             );
           })}
         </ul>
+        <div className="rank-chart" aria-label="Averages on a scale from 0 to 4. The dot is Leo.">
+          <div className="rank-scale"><span>0</span><span>4</span></div>
+          <div className="rank-plot">
+            <span className="rank-leo-name" style={{ left: `${(LEO_EXAMPLE_CORRECT / NAEP_RELEASED_ITEMS.length) * 100}%` }}>Leo</span>
+            {PLACES.map((place) => {
+              const average = averageNumberCorrect(place.key);
+              return (
+                <div key={place.key} className="rank-track">
+                  <div className="rank-fill" style={{ width: `${(average / NAEP_RELEASED_ITEMS.length) * 100}%` }} />
+                </div>
+              );
+            })}
+            <span className="rank-leo-dot" style={{ left: `${(LEO_EXAMPLE_CORRECT / NAEP_RELEASED_ITEMS.length) * 100}%` }} />
+          </div>
+        </div>
         <p className="dash-note">
-          The line on each bar marks that score. Average number correct adds the published percent-correct figures below, then divides by 100. Each question keeps its own year.
+          Each bar is that group&apos;s average number correct. The dot is Leo. Averages add the published percent-correct figures below, then divide by 100. Each question keeps its own year.
         </p>
       </section>
 

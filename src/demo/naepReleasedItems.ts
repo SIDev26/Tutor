@@ -118,11 +118,27 @@ export function averageNumberCorrect(place: NaepJurisdiction): number {
 
 export type AverageBand = "Above average" | "At average" | "Below average";
 
+function shown(value: number) {
+  return Math.round(value * 100) / 100;
+}
+
 /** Compares a count correct with the average number correct. Not a percentile. */
 export function averageBand(leoCorrect: number, average: number): AverageBand {
-  const leo = Math.round(leoCorrect * 100) / 100;
-  const group = Math.round(average * 100) / 100;
+  const leo = shown(leoCorrect);
+  const group = shown(average);
   if (leo > group) return "Above average";
   if (leo < group) return "Below average";
   return "At average";
+}
+
+/** Gap between Leo's count and the published average, using the same hundredths shown in the UI. */
+export function gapFromAverage(leoCorrect: number, average: number): number {
+  return shown(shown(leoCorrect) - shown(average));
+}
+
+export function gapPhrase(leoCorrect: number, average: number): string {
+  const gap = gapFromAverage(leoCorrect, average);
+  if (gap === 0) return "Leo is at the average";
+  const amount = Math.abs(gap).toFixed(2);
+  return gap > 0 ? `Leo is ${amount} above` : `Leo is ${amount} below`;
 }
