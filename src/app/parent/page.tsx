@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { ComparisonTracker } from "@/components/saige/ComparisonTracker";
 import { TrackVisit } from "@/components/saige/TrackVisit";
 import { TrustBanner } from "@/components/TrustBanner";
-import { themeFor } from "@/lib/interest";
+import { worldIdFor, WORLD_CHOICES } from "@/lib/interest";
 import { BENCHMARK_BY_CODE } from "@/saige/benchmarks";
 import { prisma } from "@/server/db";
 import { readParent } from "@/server/auth";
@@ -52,7 +52,7 @@ export default async function HouseholdPage({
                   <h2 className="font-serif text-3xl">
                     <Link href={`/parent/children/${child.id}`}>{child.nickname}</Link>
                   </h2>
-                  <p className="text-[var(--muted)]">Grade {child.grade} · {child.dailyMinutes} min · {themeFor(child.interest).name}</p>
+                  <p className="text-[var(--muted)]">Grade {child.grade} · {child.dailyMinutes} min · {WORLD_CHOICES.find((choice) => choice.id === worldIdFor(child.interest))?.name}</p>
                   <p className="mt-2 flex flex-wrap gap-2">
                     <span className="pill mastered">{mastered} mastered</span>
                     <span className="pill progress">{progress} in progress</span>

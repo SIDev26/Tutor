@@ -34,11 +34,10 @@ export default async function NewChildPage({
         </label>
         <label className="field">
           <span>Interest theme</span>
-          <select name="interest" defaultValue="sports">
-            <option value="sports">Sports</option>
+          <select name="interest" defaultValue="tennis">
+            <option value="tennis">Tennis</option>
             <option value="space">Space</option>
-            <option value="gaming">Gaming</option>
-            <option value="movies">Movies</option>
+            <option value="animals">Animals</option>
           </select>
         </label>
         <button className="btn" type="submit">Save child</button>

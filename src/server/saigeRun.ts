@@ -4,11 +4,12 @@ import { levelFor, sessionSlots, targetSkill } from "@/saige/plan";
 import { masteryDecision, type MasteryAttempt } from "@/saige/mastery";
 import { addDays, nextReview } from "@/saige/review";
 import { nextDiagnosticItem, type DiagnosticResult, type DiagnosticState } from "@/saige/diagnostic";
+import { flavorPrompt } from "@/demo/flavor";
+import { worldIdFor, type WorldChoice } from "@/lib/interest";
 import { prisma } from "@/server/db";
 
 function themeOf(value: string): ThemeId {
-  if (value === "space" || value === "gaming" || value === "movies") return value;
-  return "sports";
+  return worldIdFor(value) === "tennis" ? "sports" : "space";
 }
 
 export async function mapFor(childId: string) {
@@ -23,7 +24,7 @@ export async function mapFor(childId: string) {
   return {
     nickname: child.nickname,
     grade: child.grade,
-    theme: themeOf(child.interest),
+    theme: worldIdFor(child.interest),
     minutes: child.dailyMinutes,
     readAloud: child.readAloud || child.grade <= 2,
     worlds: WORLDS.map((world) => ({
@@ -62,7 +63,7 @@ type PublicItem = {
   skillCode: string;
   skillTitle: string;
   level: Level;
-  theme: ThemeId;
+  theme: WorldChoice;
   listen: boolean;
   visual: unknown;
   index: number;
@@ -92,7 +93,7 @@ export async function playState(childId: string): Promise<
     return finish(session.id);
   }
   const pending = session.answers.find((row) => !row.given);
-  const item = pending ?? (await makeNext(session.id, session.childId, session.kind, session.child.grade, themeOf(session.child.interest), session.child.nickname, answered.length));
+  const item = pending ?? (await makeNext(session.id, session.childId, session.kind, session.child.grade, session.child.interest, session.child.nickname, answered.length));
   const choices = JSON.parse(item.choicesJson) as { id: string; text: string; correct?: boolean }[];
   return {
     mode: "item",
@@ -103,7 +104,7 @@ export async function playState(childId: string): Promise<
     skillCode: item.skillCode,
     skillTitle: BENCHMARK_BY_CODE.get(item.skillCode)?.childTitle ?? item.skillCode,
     level: item.level as Level,
-    theme: themeOf(session.child.interest),
+    theme: worldIdFor(session.child.interest),
     listen: session.child.readAloud || session.child.grade <= 2 || session.kind === "DIAGNOSTIC",
     visual: JSON.parse(item.visualJson || "{}"),
     index: answered.length + 1,
@@ -113,7 +114,7 @@ export async function playState(childId: string): Promise<
   };
 }
 
-async function makeNext(sessionId: string, childId: string, kind: string, grade: number, theme: ThemeId, name: string, answeredCount: number) {
+async function makeNext(sessionId: string, childId: string, kind: string, grade: number, interest: string, name: string, answeredCount: number) {
   const progress = await prisma.saigeProgress.findMany({ where: { childId } });
   let code = targetSkill(grade, progress.map((row) => ({ code: row.skillCode, state: row.state })))?.code;
   let level: Level = "STANDARD";
@@ -144,10 +145,11 @@ async function makeNext(sessionId: string, childId: string, kind: string, grade:
     );
   }
   code = code ?? BENCHMARKS.find((skill) => skill.phase === "P0" && skill.grade === Math.min(grade, 5))?.code ?? "MA.3.NSO.2.1";
+  const world = worldIdFor(interest);
   const built = buildItem({
     code,
     level,
-    theme,
+    theme: themeOf(interest),
     name,
     seed: answeredCount + 1 + grade * 17,
     listen,
@@ -159,7 +161,7 @@ async function makeNext(sessionId: string, childId: string, kind: string, grade:
       skillCode: code,
       level,
       itemType: built.itemType,
-      prompt: built.prompt,
+      prompt: flavorPrompt(world, built.prompt),
       choicesJson: JSON.stringify(built.choices),
       visualJson: JSON.stringify({ visual: built.visual, hints: built.hints }),
       answer: built.answer,

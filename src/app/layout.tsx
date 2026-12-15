@@ -3,7 +3,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Saige",
-  description: "Small steps. Real understanding. Math mastery practice for Florida home-education families.",
+  description: "Small steps. Real understanding. Math practice for Florida home-education families.",
+  openGraph: {
+    title: "Saige",
+    description: "Small steps. Real understanding. Math practice for Florida home-education families.",
+    siteName: "Saige",
+  },
   robots: { index: false, follow: false },
   icons: { icon: [{ url: "/favicon.ico" }, { url: "/icon.svg", type: "image/svg+xml" }] },
 };

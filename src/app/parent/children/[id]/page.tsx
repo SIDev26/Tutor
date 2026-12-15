@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { DOMAIN_LABEL, DOMAIN_ORDER } from "@/content/skills";
 import { confidencePercent, statusLabel } from "@/lib/labels";
 import { PlacementStartForm } from "@/components/saige/PlacementStartForm";
-import { themeFor } from "@/lib/interest";
+import { worldIdFor, WORLD_CHOICES } from "@/lib/interest";
 import { readParent } from "@/server/auth";
 import { childOverview, latestApprovedPlan } from "@/server/learning";
 
@@ -84,7 +84,7 @@ export default async function ChildPage({
           <p className="mt-3 text-sm text-[var(--muted)]">
             Starting a session locks this browser into child mode until you enter your password.
             The placement check takes under 15 minutes. Practice runs {child.dailyMinutes} minutes
-            in the {themeFor(child.interest).name} theme. Word problems change the story, not the math.
+            in the {WORLD_CHOICES.find((choice) => choice.id === worldIdFor(child.interest))?.name} world. Word problems change the story, not the math.
           </p>
         </article>
         <article className="card p-5">
@@ -140,16 +140,15 @@ export default async function ChildPage({
 
       <section className="card no-print p-5">
         <h2 className="font-serif text-2xl">Interest theme</h2>
-        <p className="mt-2 text-[var(--muted)]">Sports, Space, Gaming, or Movies. The tint is a header, not the whole screen.</p>
+        <p className="mt-2 text-[var(--muted)]">Tennis, Space, or Animals. The story changes. The numbers stay the same.</p>
         <form className="mt-3 flex flex-wrap items-end gap-3" method="post" action={`/api/children/${id}`}>
           <input type="hidden" name="intent" value="interest" />
           <label className="field">
             <span>Theme</span>
-            <select name="interest" defaultValue={themeFor(child.interest).id}>
-              <option value="sports">Sports</option>
+            <select name="interest" defaultValue={worldIdFor(child.interest)}>
+              <option value="tennis">Tennis</option>
               <option value="space">Space</option>
-              <option value="gaming">Gaming</option>
-              <option value="movies">Movies</option>
+              <option value="animals">Animals</option>
             </select>
           </label>
           <button className="btn" type="submit">Save theme</button>

@@ -22,30 +22,12 @@ export function HeroActions({ envVariant }: { envVariant?: string | null }) {
       Try the demo (no account)
     </Link>
   );
-  const trial = (asPrimary: boolean) => (
-    <Link
-      className={asPrimary ? "btn" : "trial-link"}
-      href="/register?next=trial"
-      onClick={() => {
-        track("hero_click", { cta: "trial" });
-        track("trial_start");
-      }}
-    >
-      Start 14-day trial
-    </Link>
-  );
-
-  const primary = variant === "trial" ? trial(true) : variant === "current" ? demo(true) : placement(true);
+  const primary = variant === "current" ? demo(true) : placement(true);
   const secondary = variant === "current" ? placement(false) : demo(false);
-  const extra = variant === "trial" ? placement(false) : trial(false);
-
   return (
-    <>
-      <div className="hero-actions">
-        {primary}
-        {secondary}
-      </div>
-      <p className="trial-row">{extra}</p>
-    </>
+    <div className="hero-actions">
+      {primary}
+      {secondary}
+    </div>
   );
 }

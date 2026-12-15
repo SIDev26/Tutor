@@ -53,6 +53,20 @@ export function themeFor(value: string | null | undefined): Theme {
   return isInterest(value) ? THEMES[value] : THEMES.sports;
 }
 
+export type WorldChoice = "tennis" | "space" | "animals";
+
+export function worldIdFor(value: string | null | undefined): WorldChoice {
+  if (value === "space") return "space";
+  if (value === "animals" || value === "gaming" || value === "movies") return "animals";
+  return "tennis";
+}
+
+export const WORLD_CHOICES: { id: WorldChoice; name: string; scene: string }[] = [
+  { id: "tennis", name: "Tennis", scene: "On the court" },
+  { id: "space", name: "Space", scene: "A quiet mission" },
+  { id: "animals", name: "Animals", scene: "On the trail" },
+];
+
 const PARTS: Record<number, string> = {
   2: "halves",
   3: "thirds",

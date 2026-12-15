@@ -3,9 +3,8 @@ import { HeroActions } from "@/components/saige/HeroActions";
 import { HeroPreview } from "@/components/saige/HeroPreview";
 import { DemoShowcase } from "@/components/saige/DemoShowcase";
 import { PublicHeader } from "@/components/PublicHeader";
-import { ThemeArt } from "@/components/ThemeArt";
 import { TrustBanner } from "@/components/TrustBanner";
-import { THEMES, type InterestId } from "@/lib/interest";
+import { WORLD_CHOICES } from "@/lib/interest";
 import { heroVariant } from "@/saige/hero";
 
 const steps = [
@@ -23,29 +22,6 @@ const steps = [
     n: "03",
     title: "A two-minute note",
     text: "Each week: sessions, problems, time, and which skills are Mastered, Building, or Up next.",
-  },
-] as const;
-
-const prices = [
-  {
-    name: "Placement check",
-    price: "Free",
-    detail: "The diagnostic, before any paid plan.",
-  },
-  {
-    name: "Plus",
-    price: "$24/mo or $199/yr",
-    detail: "Proposed family price for ongoing practice.",
-  },
-  {
-    name: "Mastery (ESA)",
-    price: "$399",
-    detail: "Proposed. A portfolio record a Florida ESA family might use. Not an ESA approval.",
-  },
-  {
-    name: "Microschool",
-    price: "$120/seat",
-    detail: "Proposed seat price for a small school.",
   },
 ] as const;
 
@@ -99,13 +75,13 @@ export default function HomePage() {
               <p className="example-pill">Example data</p>
               <h3>Weekly Mastery Note</h3>
               <p>Dec 7–Dec 13, 2026. 5 sessions, 48 problems, 1h 40m. Fractions mastered. Multiplication still building.</p>
-              <Link href="/demo/note">Open the example note</Link>
+              <Link className="sample-link" href="/demo/note">Open the example note</Link>
             </article>
             <article className="card" style={{ padding: 18 }}>
               <p className="example-pill">Example data</p>
               <h3>Portfolio PDF</h3>
               <p>A Florida home-education portfolio summary. Print or save as PDF. It is a practice record, not an evaluation outcome.</p>
-              <Link href="/demo/note">Open the example portfolio</Link>
+              <Link className="sample-link" href="/demo/note">Open the example portfolio</Link>
             </article>
           </div>
         </section>
@@ -136,26 +112,18 @@ export default function HomePage() {
         <section>
           <div className="section-wrap">
             <div className="section-heading">
-              <h2>Interest themes</h2>
+              <h2>Chosen worlds</h2>
               <p className="section-lede">
-                Sports, Space, Gaming, or Movies. The story changes. The numbers stay the same.
+                Tennis, Space, or Animals. The story changes. The numbers stay the same.
               </p>
             </div>
             <div className="theme-row">
-              {(Object.keys(THEMES) as InterestId[]).map((id) => {
-                const theme = THEMES[id];
-                return (
-                  <article
-                    key={id}
-                    className="theme-card"
-                    style={{ background: theme.tint, borderColor: theme.border, color: theme.ink }}
-                  >
-                    <ThemeArt id={id} size={48} />
-                    <b>{theme.name}</b>
-                    <span>{theme.scene}</span>
-                  </article>
-                );
-              })}
+              {WORLD_CHOICES.map((theme) => (
+                <article key={theme.id} className="theme-card">
+                  <b>{theme.name}</b>
+                  <span>{theme.scene}</span>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -192,27 +160,38 @@ export default function HomePage() {
           <article className="card" style={{ padding: 18 }}>
             <h2>Kids&apos; Promise</h2>
             <p>No ads. No AI chat for children. We don&apos;t sell children&apos;s data. No upsells or purchase prompts shown to children.</p>
-            <p><a href="/pricing">Proposed prices</a></p>
+            <p><a className="sample-link" href="/pricing">Plans</a></p>
           </article>
         </section>
         <section id="pricing">
           <div className="section-wrap">
             <div className="section-heading">
-              <h2>Proposed prices</h2>
-              <p className="section-lede">
-                These figures are a proposal. Saige does not collect a card.
-              </p>
+              <h2>Plans</h2>
+              <p className="section-lede">Start with the free placement check. A paid plan is per child. No card on this page.</p>
             </div>
             <div className="price-row">
-              {prices.map((tier) => (
-                <article className="card price-card" key={tier.name}>
-                  <p className="proposed-pill">Proposed</p>
-                  <h3>{tier.name}</h3>
-                  <p className="price-figure">{tier.price}</p>
-                  <p>{tier.detail}</p>
-                </article>
-              ))}
+              <article className="card price-card">
+                <h3>Free</h3>
+                <p className="price-figure">Placement check</p>
+                <p>The placement check and the gap report.</p>
+                <p><Link className="btn" href="/register?next=placement">Find your child&apos;s starting point</Link></p>
+              </article>
+              <article className="card price-card" style={{ borderColor: "var(--primary)" }}>
+                <p className="proposed-pill">Best value</p>
+                <h3>Saige plan</h3>
+                <p className="price-figure">$399/year</p>
+                <p>About $33.25/month, or $39/month. Per child. Annual saves about two months versus 12 payments of $39 ($468).</p>
+                <p>Daily 15-minute Florida B.E.S.T. math practice in the child&apos;s chosen world, the weekly two-minute parent note with what to tell your child, the parent dashboard with same-question comparisons, and the Florida home-education portfolio.</p>
+                <p><Link className="btn" href="/register?next=placement">Find your child&apos;s starting point</Link></p>
+              </article>
+              <article className="card price-card">
+                <h3>Siblings</h3>
+                <p className="price-figure">$199/year</p>
+                <p>Each additional child, or $19/month.</p>
+                <p><Link className="btn" href="/register?next=placement">Find your child&apos;s starting point</Link></p>
+              </article>
             </div>
+            <p className="section-lede">Schools and home-education groups: contact us.</p>
           </div>
         </section>
       </main>
@@ -220,6 +199,7 @@ export default function HomePage() {
         <div className="shell">
           <p>Saige · Small steps. Real understanding.</p>
           <p>Florida B.E.S.T. benchmarks, grades 2–5. Example child: Leo, grade 4.</p>
+          <p><Link href="/our-method">Our method</Link> · <Link href="/pricing">Plans</Link></p>
         </div>
       </footer>
     </>

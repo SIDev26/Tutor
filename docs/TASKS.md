@@ -16,7 +16,7 @@ Update this file in the same pull request that starts or finishes the work.
 
 | Task | Notes | Owner |
 | --- | --- | --- |
-| Align any future checkout with the proposed tiers. | Landing page labels them proposed: free check, Plus $24 / month or $199 / year, Mastery (ESA) $399, Microschool $120 / seat. Nothing charges a card. | Jamie |
+| Align any future checkout with the decided plan. | Free placement check and gap report. Saige plan $399/year or $39/month per child. Each additional child $199/year or $19/month. Schools and home-education groups: contact us. Buttons go to registration. Nothing charges a card yet. | Jamie |
 | Replace `prisma db push` with a reviewed migration history. | Before any real family data. Saige README. | Open |
 | Teacher pass on every child-facing explanation. | Saige README. Required before a real pilot. | Open |
 | K–1 practice, after the grades 2–5 map. | Grades 2–5 Florida B.E.S.T. benchmarks are seeded. K–1 practice is later. P0 only runs the K–1 gap probe inside placement. | Open |

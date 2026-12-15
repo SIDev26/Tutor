@@ -11,7 +11,7 @@ import { WORK_CARD } from "@/demo/worlds/types";
 import { answersMatch } from "@/saige/answers";
 import { buildItem, type ThemeId } from "@/saige/items";
 import { levelFor } from "@/saige/plan";
-import { speak, stop, selectedVoiceName } from "@/lib/voice";
+import { speak, stop } from "@/lib/voice";
 
 const WORLDS: WorldId[] = ["tennis", "space", "animals"];
 
@@ -42,7 +42,6 @@ export function DemoPlayer() {
   const [misses, setMisses] = useState(0);
   const [done, setDone] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
-  const [voiceName, setVoiceName] = useState<string | null>(null);
   const [fraction, setFraction] = useState<{ a: number; b: number; den: number } | null>(null);
 
   function showCheck(index: number, world: WorldId) {
@@ -86,7 +85,6 @@ export function DemoPlayer() {
     const initial = worldFromQuery(params.get("theme"));
     setWorldId(initial);
     load(1, initial);
-    if (params.get("voice") === "debug") void selectedVoiceName().then(setVoiceName);
     return () => stop();
   }, []);
 
@@ -225,7 +223,6 @@ export function DemoPlayer() {
           </button>
         ))}
       </div>
-      {voiceName && <p className="voice-debug">Voice: {voiceName}</p>}
       {celebrate && (
         <div className="world-celebrate" role="status">
           <b>{world.celebration}</b>

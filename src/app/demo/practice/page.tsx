@@ -1,11 +1,5 @@
-import { DemoPlayer } from "@/components/saige/DemoPlayer";
+import { redirect } from "next/navigation";
 
 export default function DemoPracticePage() {
-  return (
-    <div className="child-shell">
-      <div className="shell practice-column">
-        <DemoPlayer />
-      </div>
-    </div>
-  );
+  redirect("/demo");
 }

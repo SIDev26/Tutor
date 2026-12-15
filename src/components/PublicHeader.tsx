@@ -22,6 +22,7 @@ export function PublicHeader() {
         </button>
         <nav id="site-nav" className={open ? "header-actions open" : "header-actions"} aria-label="Site">
           <Link className="nav-link" href="/demo" onClick={() => setOpen(false)}>Try the example</Link>
+          <Link className="nav-link" href="/our-method" onClick={() => setOpen(false)}>Our method</Link>
           <Link className="nav-link" href="/pricing" onClick={() => setOpen(false)}>Pricing</Link>
           <Link className="btn-quiet" href="/login" onClick={() => setOpen(false)}>Sign in</Link>
           <Link className="btn" href="/register" onClick={() => setOpen(false)}>Create account</Link>

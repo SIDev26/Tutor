@@ -5,7 +5,7 @@ import { track } from "@/saige/analytics";
 import { CalmPanel } from "@/components/CalmPanel";
 import { StepMark } from "@/components/StepMark";
 import { ThemeArt } from "@/components/ThemeArt";
-import { themeFor, type FractionPair, type InterestId } from "@/lib/interest";
+import { themeFor, worldIdFor, WORLD_CHOICES, type FractionPair, type WorldChoice } from "@/lib/interest";
 import { answersMatch } from "@/saige/answers";
 import { buildItem, type Level } from "@/saige/items";
 
@@ -17,7 +17,7 @@ type Item = {
   prompt: string;
   choices: Choice[];
   skillTitle: string;
-  theme: InterestId;
+  theme: WorldChoice;
   listen: boolean;
   visual: { visual?: { kind: string; parts?: number; shaded?: number; extra?: number } };
   index: number;
@@ -28,7 +28,7 @@ type Item = {
   hints?: string[];
 };
 
-const THEME_NAME = { sports: "Sports", space: "Space", gaming: "Gaming", movies: "Movies" } as const;
+const THEME_NAME = { tennis: "Tennis", space: "Space", animals: "Animals" } as const;
 
 export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: boolean; grade?: number; name?: string }) {
   const [item, setItem] = useState<Item | null>(null);
@@ -38,7 +38,7 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
   const [hintText, setHintText] = useState<string | null>(null);
   const [done, setDone] = useState<{ minutes: number; answered: number; correct: number; kind?: string } | null>(null);
   const [seed, setSeed] = useState(1);
-  const [theme, setTheme] = useState<InterestId>("sports");
+  const [theme, setTheme] = useState<WorldChoice>("tennis");
   const [misses, setMisses] = useState(0);
   const reported = useRef(false);
 
@@ -52,7 +52,7 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
     }
     if (json.mode === "item") {
       setItem(json);
-      setTheme(json.theme);
+      setTheme(worldIdFor(json.theme));
       setPicked(null);
       setFeedback(null);
       setHintStep(0);
@@ -64,7 +64,7 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
     const codes = ["MA.4.FR.2.2", "MA.4.NSO.2.1", "MA.3.NSO.2.4", "MA.5.FR.2.1", "MA.2.NSO.2.3"];
     const code = codes[(nextSeed - 1) % codes.length]!;
     const level: Level = nextSeed % 3 === 0 ? "APPLY" : "STANDARD";
-    const built = buildItem({ code, level, theme: nextTheme, name, seed: nextSeed, listen: grade <= 2 });
+    const built = buildItem({ code, level, theme: nextTheme === "tennis" ? "sports" : "space", name, seed: nextSeed, listen: grade <= 2 });
     setItem({
       mode: "item",
       prompt: built.prompt,
@@ -94,7 +94,7 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
   }, [done, demo]);
 
   useEffect(() => {
-    if (demo) loadDemo(1, "sports");
+    if (demo) loadDemo(1, "tennis");
     else void loadLive();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
@@ -177,7 +177,7 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
 
   if (!item) return <p className="practice-loading">Getting the next problem ready…</p>;
 
-  const colors = themeFor(item.theme);
+  const colors = themeFor(item.theme === "tennis" ? "sports" : item.theme === "animals" ? "gaming" : "space");
   const fraction: FractionPair | null = item.visual.visual?.kind === "fraction" && item.visual.visual.parts && item.visual.visual.shaded
     ? { a: item.visual.visual.shaded, b: item.visual.visual.extra ?? 0, den: item.visual.visual.parts }
     : null;
@@ -204,7 +204,7 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
         <p className="example-banner">Example data · {name} · Grade {grade}</p>
       )}
       <div className="theme-strip" style={{ background: colors.tint, borderColor: colors.border, color: colors.ink }}>
-        <ThemeArt id={item.theme} />
+        <ThemeArt id={item.theme === "animals" ? "gaming" : item.theme === "tennis" ? "sports" : "space"} />
         <b>{THEME_NAME[item.theme]} · {item.skillTitle}</b>
         <span>Grade {item.grade}</span>
       </div>
@@ -254,8 +254,8 @@ export function SaigePlayer({ demo = false, grade = 4, name = "Leo" }: { demo?: 
       {feedback && <button className="btn practice-next" type="button" onClick={next}>{feedback.correct ? "Next" : "Try again"}</button>}
       {demo && (
         <div className="theme-switch" aria-label="Theme">
-          {(["sports", "space", "gaming", "movies"] as InterestId[]).map((id) => (
-            <button key={id} type="button" className={id === theme ? "on" : undefined} onClick={() => { setTheme(id); loadDemo(seed, id); }}>{THEME_NAME[id]}</button>
+          {WORLD_CHOICES.map((choice) => (
+            <button key={choice.id} type="button" className={choice.id === theme ? "on" : undefined} onClick={() => { setTheme(choice.id); loadDemo(seed, choice.id); }}>{choice.name}</button>
           ))}
         </div>
       )}

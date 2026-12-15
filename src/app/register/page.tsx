@@ -15,9 +15,7 @@ export default async function RegisterPage({
         <p className="lede">
           {next === "placement"
             ? "This login is yours. Next you add your child, then start the free placement check."
-            : next === "trial"
-              ? "This login is yours. The 14-day trial starts here. No card is collected."
-              : "This login is yours. You will add each child as a profile with a nickname and grade only."}
+            : "This login is yours. You will add each child as a profile with a nickname and grade only. No card is collected."}
         </p>
         {params.error && <p className="note mt-4">{params.error}</p>}
         <form className="card grid gap-4" method="post" action="/api/auth/register">

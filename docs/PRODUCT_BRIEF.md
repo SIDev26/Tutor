@@ -42,16 +42,16 @@ Saige shows each child, skill status (mastered, in progress, not started), confi
 
 The demo parent home shows a weekly snapshot. Progress holds the skill map, charts, and a print-to-PDF portfolio. Settings hold pause, a daily time limit, weekly time slots, interests, and a narration voice. A mock 4-digit PIN (any four digits) sits between a child profile and the parent.
 
-## Proposed tiers
+## Plans
 
-**Inferred** as a commercial menu. Nothing charges a card. The demo’s on-screen prices are a different menu, labeled “Demo pricing only”: $399 per child per year, $149 per child per quarter, $59 per child per month, and 30% off each additional child.
+Jamie set these prices on December 15, 2026. Nothing charges a card. Buttons go to registration and the placement check. The public example at `/demo` does not show a price.
 
-| Tier | Price | What we mean by it | Where it stands |
-| --- | --- | --- | --- |
-| Placement check | Free | The diagnostic, before any paid plan. | The demo ships a free 10-minute check. Saige includes a diagnostic inside the parent account and shows no price. |
-| Plus | $24 / month or $199 / year | **Inferred.** Ongoing practice for a family. | Not in either codebase. |
-| Mastery (ESA) | $399 | **Inferred.** A record a Florida ESA family could use. | Not named in the code. The demo’s annual price is also $399 per child per year, packaged as the single family plan above. |
-| Microschool | $120 / seat | **Inferred.** Per-seat price for a small school. | Not in either codebase. |
+| Plan | Price | What it includes |
+| --- | --- | --- |
+| Free | Placement check | The placement check and the gap report. |
+| Saige plan | $399/year (about $33.25/month) or $39/month, per child | Daily 15-minute Florida B.E.S.T. math practice in the child’s chosen world, the weekly two-minute parent note with what to tell your child, the parent dashboard with same-question comparisons, and the Florida home-education portfolio. Annual is the best value: 12 monthly payments of $39 are $468. |
+| Siblings | $199/year or $19/month for each additional child | The same plan for another child. |
+| Schools and home-education groups | Contact us | No seat price on parent pages. |
 
 ## Safety choices already in the apps
 

@@ -22,7 +22,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   if (intent === "interest") {
     const interest = interestSchema.safeParse(asString(body.interest));
     if (!interest.success) {
-      return reply(request, `/parent/children/${id}?error=Choose+Sports,+Space,+Gaming,+or+Movies.`, { error: "Choose an interest." }, 400);
+      return reply(request, `/parent/children/${id}?error=Choose+Tennis,+Space,+or+Animals.`, { error: "Choose Tennis, Space, or Animals." }, 400);
     }
     await prisma.child.update({ where: { id }, data: { interest: interest.data } });
     return reply(request, `/parent/children/${id}`, { ok: true });
