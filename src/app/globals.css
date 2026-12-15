@@ -981,6 +981,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .tell-leo { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; }
 .tell-leo li { font-size: 16px; }
+.leo-score { margin: 4px 0 14px; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1.15; }
+.rank-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 14px; }
+.rank-row-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rank-row-head b { flex: 1; }
+.rank-row-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank-bar { position: relative; height: 12px; margin-top: 6px; border-radius: 999px; background: var(--blue-soft); overflow: hidden; }
+.rank-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--primary); }
+.rank-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #1c222b; }
 .rank-locked { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .rank-locked li { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #f3f5f8; color: #8b95a3; border-radius: 12px; padding: 10px 12px; }
 .rank-locked b, .rank-locked span { color: #8b95a3; }

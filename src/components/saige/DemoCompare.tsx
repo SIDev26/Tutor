@@ -51,24 +51,29 @@ export function DemoCompare() {
       <section className="card dash-block" aria-label="How Leo ranks">
         <h2>How Leo ranks</h2>
         <p className="compare-label">{NAEP_COMPARE_LABEL}</p>
-        <p className="dash-note">Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} on these same questions. Example result.</p>
-        <ul className="standard-list rank-list">
+        <p className="leo-score">Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} on the quick check</p>
+        <ul className="rank-list">
           {PLACES.map((place) => {
             const average = averageNumberCorrect(place.key);
             const band = averageBand(LEO_EXAMPLE_CORRECT, average);
+            const total = NAEP_RELEASED_ITEMS.length;
             return (
               <li key={place.key}>
-                <div>
+                <div className="rank-row-head">
                   <b>{place.label}</b>
-                  <span>Leo {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} · average {ofTotal(average)}</span>
+                  <span>{ofTotal(average)}</span>
+                  <em className={bandClass(band)}>{band}</em>
                 </div>
-                <em className={bandClass(band)}>{band}</em>
+                <div className="rank-bar" aria-hidden="true">
+                  <div className="rank-fill" style={{ width: `${(average / total) * 100}%` }} />
+                  <div className="rank-mark" style={{ left: `${(LEO_EXAMPLE_CORRECT / total) * 100}%` }} />
+                </div>
               </li>
             );
           })}
         </ul>
         <p className="dash-note">
-          Average number correct adds the published percent-correct figures below, then divides by 100. Each question keeps its own year.
+          The line on each bar marks that score. Average number correct adds the published percent-correct figures below, then divides by 100. Each question keeps its own year.
         </p>
       </section>
 

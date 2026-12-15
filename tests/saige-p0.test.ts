@@ -228,6 +228,8 @@ describe("child safety checks", () => {
     expect(dash).not.toMatch(/#(?:b42318|fdecea|ff0000|dc2626)|(?:\btext-red\b|\bbg-red\b)/i);
     const compare = readFileSync("src/components/saige/DemoCompare.tsx", "utf8");
     expect(compare).toContain("How Leo ranks");
+    expect(compare).toContain("on the quick check");
+    expect(compare).not.toContain("Leo {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} · average");
     expect(compare).toContain("Above average");
     expect(compare).toContain("At average");
     expect(compare).toContain("Below average");
