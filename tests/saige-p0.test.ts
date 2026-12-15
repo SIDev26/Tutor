@@ -235,6 +235,8 @@ describe("child safety checks", () => {
     expect(compare).toContain("on the quick check");
     expect(compare).toContain("leo-score-num");
     expect(compare).toContain("rank-leo-dot");
+    expect(compare).toContain("The dot on each bar is Leo.");
+    expect(compare).not.toContain("rank-chart");
     expect(compare).not.toContain("rank-mark");
     expect(compare).toContain("gapPhrase");
     expect(compare).toContain("Above average");

@@ -995,17 +995,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .leo-score { margin: 8px 0 12px; }
 .leo-score-num { display: block; font-family: var(--font-display); font-size: 48px; font-weight: 800; line-height: 1; color: var(--primary); font-variant-numeric: tabular-nums; }
 .leo-score-sub { display: block; margin-top: 6px; color: var(--muted); font-size: 16px; }
-.rank-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.rank-legend { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #1d8042; }
+.rank-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 14px; }
 .rank-scan { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rank-scan p { margin: 0; font-variant-numeric: tabular-nums; }
 .rank-scan b { font-variant-numeric: tabular-nums; }
-.rank-chart { margin-top: 4px; }
-.rank-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.rank-plot { position: relative; display: grid; gap: 8px; margin-top: 18px; }
-.rank-track { position: relative; height: 14px; border-radius: 999px; background: var(--blue-soft); overflow: hidden; }
+.rank-track { position: relative; height: 12px; margin-top: 8px; border-radius: 999px; background: var(--blue-soft); }
 .rank-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; background: var(--primary); }
-.rank-leo-name { position: absolute; top: -18px; transform: translateX(-50%); font-size: 12px; font-weight: 800; color: #1d8042; }
-.rank-leo-dot { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #1d8042; border: 3px solid #fff; box-shadow: 0 0 0 2px #1d8042; z-index: 1; }
+.rank-leo-dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #1d8042; border: 2px solid #fff; box-shadow: 0 0 0 2px #1d8042; z-index: 1; }
 @media (max-width: 767px) {
   .leo-score-num { font-size: 40px; }
   .rank-scan { align-items: flex-start; }

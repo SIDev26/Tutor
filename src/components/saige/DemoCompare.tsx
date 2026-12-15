@@ -49,49 +49,42 @@ export function DemoCompare() {
 
   return (
     <div className="parent-dash">
-      <section className="card dash-block" aria-label="How Leo ranks">
+      <section className="card dash-block dash-span" aria-label="How Leo ranks">
         <h2>How Leo ranks</h2>
         <p className="leo-score">
           <span className="leo-score-num">Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length}</span>
           <span className="leo-score-sub">on the quick check</span>
         </p>
         <p className="compare-label">{NAEP_COMPARE_LABEL}</p>
+        <p className="rank-legend">The dot on each bar is Leo.</p>
         <ul className="rank-list">
           {PLACES.map((place) => {
             const average = averageNumberCorrect(place.key);
             const band = averageBand(LEO_EXAMPLE_CORRECT, average);
+            const total = NAEP_RELEASED_ITEMS.length;
             return (
-              <li key={place.key} className="rank-scan">
-                <p>
-                  {place.label} <b>{shownAverage(average)}</b>
-                  <span> · {gapPhrase(LEO_EXAMPLE_CORRECT, average)}</span>
-                </p>
-                <em className={bandClass(band)}>{band}</em>
+              <li key={place.key}>
+                <div className="rank-scan">
+                  <p>
+                    {place.label} <b>{shownAverage(average)}</b>
+                    <span> · {gapPhrase(LEO_EXAMPLE_CORRECT, average)}</span>
+                  </p>
+                  <em className={bandClass(band)}>{band}</em>
+                </div>
+                <div className="rank-track">
+                  <div className="rank-fill" style={{ width: `${(average / total) * 100}%` }} />
+                  <span className="rank-leo-dot" style={{ left: `${(LEO_EXAMPLE_CORRECT / total) * 100}%` }} />
+                </div>
               </li>
             );
           })}
         </ul>
-        <div className="rank-chart" aria-label="Averages on a scale from 0 to 4. The dot is Leo.">
-          <div className="rank-scale"><span>0</span><span>4</span></div>
-          <div className="rank-plot">
-            <span className="rank-leo-name" style={{ left: `${(LEO_EXAMPLE_CORRECT / NAEP_RELEASED_ITEMS.length) * 100}%` }}>Leo</span>
-            {PLACES.map((place) => {
-              const average = averageNumberCorrect(place.key);
-              return (
-                <div key={place.key} className="rank-track">
-                  <div className="rank-fill" style={{ width: `${(average / NAEP_RELEASED_ITEMS.length) * 100}%` }} />
-                </div>
-              );
-            })}
-            <span className="rank-leo-dot" style={{ left: `${(LEO_EXAMPLE_CORRECT / NAEP_RELEASED_ITEMS.length) * 100}%` }} />
-          </div>
-        </div>
         <p className="dash-note">
-          Each bar is that group&apos;s average number correct. The dot is Leo. Averages add the published percent-correct figures below, then divide by 100. Each question keeps its own year.
+          Each bar runs from 0 to 4. Averages add the published percent-correct figures below, then divide by 100. Each question keeps its own year.
         </p>
       </section>
 
-      <section className="card dash-block" aria-label="Coming as Saige grows">
+      <section className="card dash-block dash-span" aria-label="Coming as Saige grows">
         <h2>Coming as Saige grows</h2>
         <ul className="rank-locked">
           {LATER_ROWS.map((name) => (
@@ -103,7 +96,7 @@ export function DemoCompare() {
         </ul>
       </section>
 
-      <section className="card dash-block" aria-label="Sources">
+      <section className="card dash-block dash-span" aria-label="Sources">
         <h2>Sources</h2>
         <ul className="context-list">
           {NAEP_RELEASED_ITEMS.map((item) => (
@@ -121,7 +114,7 @@ export function DemoCompare() {
         </p>
       </section>
 
-      <section className="card dash-block" aria-label="Context, not a rank">
+      <section className="card dash-block dash-span" aria-label="Context, not a rank">
         <h2>Context, not a rank</h2>
         <p>
           These are public results for all students who took the test. They are not Leo&apos;s score, and they are not a percentile or a rank.
