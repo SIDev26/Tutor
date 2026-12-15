@@ -10,9 +10,9 @@ import { track } from "@/saige/analytics";
 const DemoPlayer = dynamic(() => import("@/components/saige/DemoPlayer").then((mod) => mod.DemoPlayer), { ssr: false });
 
 const TABS = [
-  { id: "practice", label: "1 · Leo's practice" },
+  { id: "practice", label: "1 · Customized learning" },
   { id: "parent", label: "2 · Parent dashboard" },
-  { id: "compare", label: "3 · How Leo compares" },
+  { id: "compare", label: "3 · How Leo ranks" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -26,7 +26,7 @@ export function DemoShowcase({ embedded = false }: { embedded?: boolean }) {
       const hash = window.location.hash.replace("#", "");
       if (hash === "practice") setTab("practice");
       if (hash === "parent" || hash === "progress" || hash === "portfolio") setTab("parent");
-      if (hash === "compare") setTab("compare");
+      if (hash === "compare" || hash === "ranks") setTab("compare");
     };
     read();
     window.addEventListener("hashchange", read);
@@ -57,8 +57,8 @@ export function DemoShowcase({ embedded = false }: { embedded?: boolean }) {
       {tab === "practice" && (
         embedded ? (
           <article className="card demo-card">
-            <h2>Personalized, themed practice</h2>
-            <p>Tennis, Space, or Animals. The story changes. The numbers do not. No account, no chat, and no price.</p>
+            <h2>Customized learning</h2>
+            <p>Tennis, Space, or Animals. The story changes. The numbers do not. A short quick check uses the same world. No account, no chat, and no price.</p>
             <Link className="btn" href="/demo?theme=tennis" onClick={() => track("demo_start")}>Open themed practice</Link>
           </article>
         ) : (

@@ -973,6 +973,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .level.at, .level.above { background: var(--blue-soft); color: var(--primary); }
 .level.building { background: #fff2d8; color: #8a4b08; }
 .context-list a { font-weight: 700; }
+.tailor-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 10px 12px; background: #fff; border: 1.5px solid #d9dee6; border-radius: 14px; color: #1c222b; }
+.tailor-strip p { margin: 0; font-size: 14px; line-height: 1.35; }
+.tailor-strip b { display: block; color: var(--primary); font-size: 12px; }
+@media (max-width: 767px) {
+  .tailor-strip { grid-template-columns: 1fr 1fr; }
+}
+.tell-leo { margin: 8px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+.tell-leo li { font-size: 16px; }
+.rank-locked { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.rank-locked li { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #f3f5f8; color: #8b95a3; border-radius: 12px; padding: 10px 12px; }
+.rank-locked b, .rank-locked span { color: #8b95a3; }
+.check-write { display: grid; gap: 8px; margin-top: 12px; }
+.check-write input { min-height: 48px; font-size: 18px; border: 1.5px solid #d9dee6; border-radius: 12px; padding: 0 12px; }
 .dash-link { margin: 12px 0 0; }
 .dash-link a { font-weight: 700; }
 .compare-label { margin: 0 0 12px; font-weight: 700; }

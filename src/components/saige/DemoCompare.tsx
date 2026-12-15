@@ -4,7 +4,9 @@ import {
   LEO_EXAMPLE_CORRECT,
   NAEP_COMPARE_LABEL,
   NAEP_RELEASED_ITEMS,
+  averageBand,
   averageNumberCorrect,
+  type AverageBand,
   type NaepJurisdiction,
 } from "@/demo/naepReleasedItems";
 
@@ -31,62 +33,63 @@ function ofTotal(value: number) {
   return `${value.toFixed(2)} of ${NAEP_RELEASED_ITEMS.length}`;
 }
 
+function bandClass(band: AverageBand) {
+  if (band === "Above average") return "level above";
+  if (band === "At average") return "level at";
+  if (band === "Below average") return "level building";
+  return "level building";
+}
+
+const LATER_ROWS = ["City", "School", "All Saige students"];
+
 export function DemoCompare() {
   const florida = published("fast-state-g4");
   const nation = published("naep-g4-proficient");
-  const preview = NAEP_RELEASED_ITEMS.filter((item) => item.preview);
 
   return (
     <div className="parent-dash">
-      <section className="card dash-block" aria-label="Same questions, compared">
-        <h2>Same questions, compared</h2>
-        <p>Two questions from the example check, the way Leo sees them. The numbers are the released questions. No chat.</p>
-        <div className="naep-preview">
-          {preview.map((item, index) => (
-            <article key={item.questionId} className="naep-question">
-              <p className="dash-note">Question {index + 1}</p>
-              <p className="naep-prompt">{item.prompt}</p>
-              {item.choices ? (
-                <ol className="naep-choices">
-                  {item.choices.map((choice, choiceIndex) => (
-                    <li key={choice}>
-                      <b>{String.fromCharCode(65 + choiceIndex)}.</b>
-                      <span>{choice}</span>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="naep-write">Write a number.</p>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="card dash-block" aria-label="Example result">
-        <h2>Example result</h2>
+      <section className="card dash-block" aria-label="How Leo ranks">
+        <h2>How Leo ranks</h2>
         <p className="compare-label">{NAEP_COMPARE_LABEL}</p>
-        <div className="weekly-stats">
-          <div>
-            <b>Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length}</b>
-            <span>example result</span>
-          </div>
-          {PLACES.map((place) => (
-            <div key={place.key}>
-              <b>{ofTotal(averageNumberCorrect(place.key))}</b>
-              <span>{place.label}, average number correct</span>
-            </div>
-          ))}
-        </div>
+        <p className="dash-note">Leo: {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} on these same questions. Example result.</p>
+        <ul className="standard-list rank-list">
+          {PLACES.map((place) => {
+            const average = averageNumberCorrect(place.key);
+            const band = averageBand(LEO_EXAMPLE_CORRECT, average);
+            return (
+              <li key={place.key}>
+                <div>
+                  <b>{place.label}</b>
+                  <span>Leo {LEO_EXAMPLE_CORRECT} of {NAEP_RELEASED_ITEMS.length} · average {ofTotal(average)}</span>
+                </div>
+                <em className={bandClass(band)}>{band}</em>
+              </li>
+            );
+          })}
+        </ul>
         <p className="dash-note">
           Average number correct adds the published percent-correct figures below, then divides by 100. Each question keeps its own year.
         </p>
+      </section>
+
+      <section className="card dash-block" aria-label="Coming as Saige grows">
+        <h2>Coming as Saige grows</h2>
+        <ul className="rank-locked">
+          {LATER_ROWS.map((name) => (
+            <li key={name}>
+              <b>{name}</b>
+              <span>Unlocks when enough families use Saige.</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card dash-block" aria-label="Sources">
+        <h2>Sources</h2>
         <ul className="context-list">
           {NAEP_RELEASED_ITEMS.map((item) => (
             <li key={item.questionId}>
-              <b>{item.prompt}</b>
               <span>
-                {" "}
                 {item.questionId}, {item.year}. {item.alignedSkill}. National public {item.percentCorrect.nationalPublic}%, Florida {item.percentCorrect.florida}%, Miami-Dade {item.percentCorrect.miamiDade}%.
                 {item.fullCredit ? " Percent scored Correct (full credit)." : ""}{" "}
                 <a href={item.sourceUrl}>NAEP Questions Tool</a>

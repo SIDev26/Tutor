@@ -25,6 +25,9 @@ export type NaepReleasedItem = {
   /** Constructed-response items use the published "Correct" (full credit) percent. */
   fullCredit: boolean;
   preview: boolean;
+  /** Official correct response. Used only so Leo can answer the question in the demo. */
+  answer: string;
+  hint: string;
   percentCorrect: Record<NaepJurisdiction, number>;
   sourceName: string;
   sourceUrl: string;
@@ -50,6 +53,8 @@ export const NAEP_RELEASED_ITEMS: NaepReleasedItem[] = [
     choices: ["7/5", "8/5", "9/5", "9/15"],
     fullCredit: false,
     preview: true,
+    answer: "9/5",
+    hint: "Add the top numbers. The bottom number stays 5.",
     percentCorrect: { nationalPublic: 55, florida: 27, miamiDade: 28 },
     ...source(2013, "2013-4M3:9"),
   },
@@ -63,6 +68,8 @@ export const NAEP_RELEASED_ITEMS: NaepReleasedItem[] = [
     choices: null,
     fullCredit: true,
     preview: true,
+    answer: "3888",
+    hint: "Count 324 groups of 12.",
     percentCorrect: { nationalPublic: 36, florida: 41, miamiDade: 46 },
     ...source(2024, "2024-4M13:3"),
   },
@@ -76,6 +83,8 @@ export const NAEP_RELEASED_ITEMS: NaepReleasedItem[] = [
     choices: ["Five thousand", "Five hundred", "Fifty", "Five"],
     fullCredit: false,
     preview: false,
+    answer: "Five hundred",
+    hint: "Look at the place the 5 sits in.",
     percentCorrect: { nationalPublic: 87, florida: 94, miamiDade: 94 },
     ...source(2024, "2024-4M13:4"),
   },
@@ -89,6 +98,8 @@ export const NAEP_RELEASED_ITEMS: NaepReleasedItem[] = [
     choices: ["180", "360", "1,800", "3,600"],
     fullCredit: false,
     preview: false,
+    answer: "1,800",
+    hint: "Start with 4 times 50.",
     percentCorrect: { nationalPublic: 75, florida: 78, miamiDade: 82 },
     ...source(2013, "2013-4M3:1"),
   },
@@ -103,4 +114,15 @@ export const LEO_EXAMPLE_CORRECT = 3;
 export function averageNumberCorrect(place: NaepJurisdiction): number {
   const sum = NAEP_RELEASED_ITEMS.reduce((total, item) => total + item.percentCorrect[place], 0);
   return sum / 100;
+}
+
+export type AverageBand = "Above average" | "At average" | "Below average";
+
+/** Compares a count correct with the average number correct. Not a percentile. */
+export function averageBand(leoCorrect: number, average: number): AverageBand {
+  const leo = Math.round(leoCorrect * 100) / 100;
+  const group = Math.round(average * 100) / 100;
+  if (leo > group) return "Above average";
+  if (leo < group) return "Below average";
+  return "At average";
 }

@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { CalmPanel } from "@/components/CalmPanel";
 import { StepMark } from "@/components/StepMark";
 import { flavorPrompt } from "@/demo/flavor";
+import { NAEP_RELEASED_ITEMS } from "@/demo/naepReleasedItems";
 import { loadWorld, worldFromQuery } from "@/demo/worlds";
 import type { WorldId } from "@/demo/worlds/types";
 import { WORK_CARD } from "@/demo/worlds/types";
 import { answersMatch } from "@/saige/answers";
-import { buildItem, type Level, type ThemeId } from "@/saige/items";
+import { buildItem, type ThemeId } from "@/saige/items";
+import { levelFor } from "@/saige/plan";
 import { speak, stop, selectedVoiceName } from "@/lib/voice";
 
 const WORLDS: WorldId[] = ["tennis", "space", "animals"];
@@ -23,6 +25,10 @@ export function DemoPlayer() {
   const [worldId, setWorldId] = useState<WorldId>("tennis");
   const [pack, setPack] = useState<Loaded | null>(null);
   const [seed, setSeed] = useState(1);
+  const [mode, setMode] = useState<"practice" | "check">("practice");
+  const [checkIndex, setCheckIndex] = useState(0);
+  const [written, setWritten] = useState("");
+  const [recentCorrect, setRecentCorrect] = useState(0);
   const [prompt, setPrompt] = useState("");
   const [choices, setChoices] = useState<{ id: string; text: string }[]>([]);
   const [answer, setAnswer] = useState("");
@@ -39,10 +45,27 @@ export function DemoPlayer() {
   const [voiceName, setVoiceName] = useState<string | null>(null);
   const [fraction, setFraction] = useState<{ a: number; b: number; den: number } | null>(null);
 
-  function load(nextSeed: number, world: WorldId) {
+  function showCheck(index: number, world: WorldId) {
+    const item = NAEP_RELEASED_ITEMS[index]!;
+    setPrompt(flavorPrompt(world, item.prompt));
+    setChoices((item.choices ?? []).map((text) => ({ id: text, text })));
+    setAnswer(item.answer);
+    setHints([item.hint]);
+    setSkill("Quick check");
+    setPicked(null);
+    setCorrect(null);
+    setHint(null);
+    setHintStep(0);
+    setCalm(false);
+    setCelebrate(false);
+    setWritten("");
+    setFraction(null);
+  }
+
+  function load(nextSeed: number, world: WorldId, recentMisses = 0, correctStreak = 0) {
     const codes = ["MA.4.FR.2.2", "MA.4.NSO.2.1", "MA.3.NSO.2.4", "MA.5.FR.2.1", "MA.2.NSO.2.3"];
     const code = codes[(nextSeed - 1) % codes.length]!;
-    const level: Level = nextSeed % 3 === 0 ? "APPLY" : "STANDARD";
+    const level = levelFor(recentMisses, correctStreak);
     const built = buildItem({ code, level, theme: engineTheme(world), name: "Leo", seed: nextSeed, listen: false });
     setPrompt(flavorPrompt(world, built.prompt));
     setChoices(built.choices.map((choice) => ({ id: choice.id, text: choice.text })));
@@ -89,7 +112,11 @@ export function DemoPlayer() {
     const url = new URL(window.location.href);
     url.searchParams.set("theme", next);
     window.history.replaceState(null, "", url);
-    load(seed, next);
+    if (mode === "check") {
+      setPrompt(flavorPrompt(next, NAEP_RELEASED_ITEMS[checkIndex]!.prompt));
+      return;
+    }
+    load(seed, next, misses, recentCorrect);
   }
 
   function choose(choiceId: string, text: string) {
@@ -98,6 +125,7 @@ export function DemoPlayer() {
     const right = answersMatch(answer, text);
     const nextMisses = right ? 0 : misses + 1;
     setMisses(nextMisses);
+    setRecentCorrect(right ? recentCorrect + 1 : 0);
     setCorrect(right);
     if (!right) setHint(hints[0] ?? "Look again.");
     if (nextMisses >= 2) setCalm(true);
@@ -107,13 +135,32 @@ export function DemoPlayer() {
   function goNext() {
     stop();
     setCelebrate(false);
+    if (mode === "check") {
+      const next = checkIndex + 1;
+      if (next >= NAEP_RELEASED_ITEMS.length) {
+        setMode("practice");
+        const nextSeed = seed + 1;
+        setSeed(nextSeed);
+        load(nextSeed, worldId, misses, recentCorrect);
+        return;
+      }
+      setCheckIndex(next);
+      showCheck(next, worldId);
+      return;
+    }
+    if (seed === 1) {
+      setMode("check");
+      setCheckIndex(0);
+      showCheck(0, worldId);
+      return;
+    }
     if (seed >= 5) {
       setDone(true);
       return;
     }
     const nextSeed = seed + 1;
     setSeed(nextSeed);
-    load(nextSeed, worldId);
+    load(nextSeed, worldId, misses, recentCorrect);
   }
 
   if (!pack) return <p className="practice-loading">Getting the court ready…</p>;
@@ -154,6 +201,12 @@ export function DemoPlayer() {
 
   return (
     <section className="world-stage" data-world={world.id} style={{ background: world.tokens.background, "--world-primary": world.tokens.primary, "--world-secondary": world.tokens.secondary, "--world-accent": world.tokens.accent } as React.CSSProperties}>
+      <aside className="tailor-strip" aria-label="How this session was tailored">
+        <p><b>Chosen world</b>{world.name}</p>
+        <p><b>Placement start</b>6 of 39 grade 4 skills</p>
+        <p><b>Today&apos;s focus</b>Multiply up to 3 digits by 2 digits</p>
+        <p><b>Difficulty</b>It changes as he answers</p>
+      </aside>
       <Scene />
       <header className="world-head">
         <Icon />
@@ -196,19 +249,27 @@ export function DemoPlayer() {
           </div>
         )}
         {correct === true && <div className="right-card" role="status"><b>Yes. {answer}</b></div>}
-        <div className="choice-grid">
-          {choices.map((choice) => (
-            <button
-              key={choice.id}
-              type="button"
-              className={correct && choice.text === answer ? "choice right" : picked === choice.id ? "choice picked" : "choice"}
-              disabled={Boolean(picked)}
-              onClick={() => choose(choice.id, choice.text)}
-            >
-              {choice.text}
-            </button>
-          ))}
-        </div>
+        {choices.length > 0 ? (
+          <div className="choice-grid">
+            {choices.map((choice) => (
+              <button
+                key={choice.id}
+                type="button"
+                className={correct && choice.text === answer ? "choice right" : picked === choice.id ? "choice picked" : "choice"}
+                disabled={Boolean(picked)}
+                onClick={() => choose(choice.id, choice.text)}
+              >
+                {choice.text}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <form className="check-write" onSubmit={(event) => { event.preventDefault(); if (!picked && written.trim()) choose("written", written.replace(/,/g, "")); }}>
+            <label htmlFor="quick-check-answer">Write a number.</label>
+            <input id="quick-check-answer" inputMode="numeric" value={written} disabled={Boolean(picked)} onChange={(event) => setWritten(event.target.value)} />
+            {correct === null && <button className="btn" type="submit">Check</button>}
+          </form>
+        )}
         {correct === null && (
           hint ? <p className="hint-open">{hint}</p> : (
             <button className="hint-button" type="button" onClick={() => { setHint(hints[Math.min(hintStep, hints.length - 1)] ?? "Look again."); setHintStep((step) => step + 1); }}>Show a hint</button>

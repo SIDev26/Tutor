@@ -28,6 +28,31 @@ export function DemoParentDashboard({ compareHref = "#compare" }: { compareHref?
     <div className="parent-dash">
       <p className="example-pill">Example data · Leo, grade 4</p>
 
+      <WeeklyNote
+        nickname="Leo"
+        grade={4}
+        rangeLabel="Dec 7 – Dec 13, 2026"
+        sessions={WEEK.sessions}
+        problems={WEEK.problems}
+        timeLabel={WEEK.time}
+        skills={[
+          { title: "Fractions", state: "mastered", detail: "At grade level", progress: 1 },
+          { title: "Multi-digit multiplication", state: "building", detail: "Still building", progress: 0.6 },
+          { title: "Rounding", state: "upnext", detail: "Still building", progress: 0.2 },
+        ]}
+        example
+        insight="Leo adds fractions with the same denominator without hints. Multiplication of bigger numbers is still building. This is a practice note, not an evaluation outcome."
+      />
+
+      <section className="card dash-block" aria-label="What to tell Leo">
+        <h2>What to tell Leo</h2>
+        <ul className="tell-leo">
+          <li>You stayed with the fraction problems this week. Five sessions is steady work.</li>
+          <li>Ask him: when you multiply a three-digit number by a two-digit number, which part do you write first?</li>
+          <li>Rounding is still in progress. One careful try tonight is enough.</li>
+        </ul>
+      </section>
+
       <section className="card dash-block" aria-label="This week">
         <h2>This week</h2>
         <p className="dash-range">{WEEK.range}</p>
@@ -62,25 +87,9 @@ export function DemoParentDashboard({ compareHref = "#compare" }: { compareHref?
           ))}
         </ul>
         <p className="dash-link">
-          <a href={compareHref}>See how Leo compares</a>
+          <a href={compareHref}>See how Leo ranks</a>
         </p>
       </section>
-
-      <WeeklyNote
-        nickname="Leo"
-        grade={4}
-        rangeLabel="Dec 7 – Dec 13, 2026"
-        sessions={WEEK.sessions}
-        problems={WEEK.problems}
-        timeLabel={WEEK.time}
-        skills={[
-          { title: "Fractions", state: "mastered", detail: "At grade level", progress: 1 },
-          { title: "Multi-digit multiplication", state: "building", detail: "Still building", progress: 0.6 },
-          { title: "Rounding", state: "upnext", detail: "Still building", progress: 0.2 },
-        ]}
-        example
-        insight="Leo adds fractions with the same denominator without hints. Multiplication of bigger numbers is still building. This is a practice note, not an evaluation outcome."
-      />
 
       <section className="card dash-block portfolio-extra">
         <h2>Florida home-education portfolio summary</h2>
