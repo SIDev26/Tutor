@@ -219,6 +219,10 @@ describe("child safety checks", () => {
     expect(dash).toContain("What to tell Leo");
     expect(dash.indexOf("<WeeklyNote")).toBeLessThan(dash.indexOf("What to tell Leo"));
     expect(dash.indexOf("What to tell Leo")).toBeLessThan(dash.indexOf('aria-label="This week"'));
+    expect(dash).toContain("dash-col");
+    const layout = readFileSync("src/app/globals.css", "utf8");
+    expect(layout).toContain(".parent-dash .weekly-note");
+    expect(layout).toContain("grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)");
     expect(dash).toContain("Above grade level");
     expect(dash).toContain("At grade level");
     expect(dash).toContain("Still building");

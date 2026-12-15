@@ -962,7 +962,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .world-work .choice { min-height: 48px; }
 .world-collect { margin: 8px 0 16px; padding-left: 1.2rem; font-size: 18px; }
 .voice-debug { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #525e6f; }
-.parent-dash { display: grid; gap: 16px; }
+.parent-dash { display: grid; gap: 16px; align-items: start; }
+.dash-col { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.parent-dash .weekly-note,
+.parent-dash .portfolio-extra { max-width: none; width: 100%; }
+.standard-list li { flex-wrap: wrap; align-items: flex-start; }
+.standard-list li > div { min-width: 0; display: grid; gap: 2px; }
+.standard-list li > div span { display: block; }
+.dash-link a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 1024px) {
+  .parent-dash { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dash-span { grid-column: 1 / -1; }
+}
 .dash-block { padding: 18px; }
 .dash-block h2 { margin: 0 0 8px; font-size: 28px; }
 .dash-range, .dash-note { margin: 0; color: var(--muted); }
@@ -1020,6 +1031,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media print {
   .no-print { display: none !important; }
+  .parent-dash { display: block !important; }
+  .dash-col { display: block !important; }
+  .dash-col > * { margin-bottom: 16px; }
   body, .weekly-note, .portfolio-page { background: #fff !important; color: #000 !important; }
   .weekly-note, .card, .portfolio-extra { border-color: #000 !important; box-shadow: none !important; }
   .weekly-bar, .weekly-bar > div, .weekly-bar.mastered > div { background: #000 !important; border-color: #000 !important; }

@@ -26,8 +26,9 @@ function levelClass(level: LevelLabel) {
 export function DemoParentDashboard({ compareHref = "#compare" }: { compareHref?: string }) {
   return (
     <div className="parent-dash">
-      <p className="example-pill">Example data · Leo, grade 4</p>
+      <p className="example-pill dash-span">Example data · Leo, grade 4</p>
 
+      <div className="dash-col">
       <WeeklyNote
         nickname="Leo"
         grade={4}
@@ -52,7 +53,9 @@ export function DemoParentDashboard({ compareHref = "#compare" }: { compareHref?
           <li>Rounding is still in progress. One careful try tonight is enough.</li>
         </ul>
       </section>
+      </div>
 
+      <div className="dash-col">
       <section className="card dash-block" aria-label="This week">
         <h2>This week</h2>
         <p className="dash-range">{WEEK.range}</p>
@@ -90,8 +93,9 @@ export function DemoParentDashboard({ compareHref = "#compare" }: { compareHref?
           <a href={compareHref}>See how Leo ranks</a>
         </p>
       </section>
+      </div>
 
-      <section className="card dash-block portfolio-extra">
+      <section className="card dash-block portfolio-extra dash-span">
         <h2>Florida home-education portfolio summary</h2>
         <p>
           Example data for Leo, grade 4. This is a practice record for a home-education portfolio. It is not a formal evaluation and not a score on a standardized test.
