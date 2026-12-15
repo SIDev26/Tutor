@@ -8,7 +8,7 @@ Update this file in the same pull request that starts or finishes the work.
 
 | Task | Notes | Owner |
 | --- | --- | --- |
-| Review the Saige product pull request. | The Next.js app is Saige: Florida B.E.S.T. grades 2–5, placement-check hero, no-login demo under the hero, on-track parent view, collapsed public benchmarks. Auth and Neon stay. `k5-tutor-demo/` is kept and is not the product. | Jamie |
+| Review the Saige product pull request. | The Next.js app is Saige: Florida B.E.S.T. grades 2–5, placement-check hero, no-login demo under the hero, on-track parent view, collapsed public benchmarks. Auth and Neon stay. The earlier `k5-tutor-demo/` folder and its deployment are removed. | Jamie |
 | Review the team-hub pull request and start using it as the source of truth. | Docs, contributing rules, assistant entry points, pull request template, code owners. | Jamie |
 | Turn on branch protection for `main`: pull request required, one approval. | Manual path, if the API cannot do it: Settings → Rules. See the hub pull request for the exact API result. | Jamie |
 

@@ -4,12 +4,9 @@ This repository is the shared place for a small founding team. Each person may u
 
 `main` holds **Saige**, the Next.js app at the repository root, plus this hub. Saige is the product: parent accounts, a short diagnostic, mastery practice, a no-login example, and a printable home-education portfolio.
 
-The folder `k5-tutor-demo/` is an earlier phone-first prototype. It stays in the repo. It is not the product, and its deployment is left in place.
-
 | What | Where |
 | --- | --- |
 | Saige. Parent accounts, diagnostic, mastery practice, example path, portfolio. Next.js, Prisma, Postgres. | Repository root |
-| Earlier K-5 prototype. Mocked data, no backend. TanStack Start. | `k5-tutor-demo/` |
 
 ## Read these first
 
