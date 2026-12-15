@@ -1,7 +1,7 @@
 import { jwtVerify, SignJWT } from "jose";
 
-export const PARENT_COOKIE = "beacon_parent";
-export const CHILD_COOKIE = "beacon_child";
+export const PARENT_COOKIE = "saige_parent";
+export const CHILD_COOKIE = "saige_child";
 
 export type ParentClaims = {
   sub: string;

@@ -17,10 +17,10 @@ Update this file in the same pull request that starts or finishes the work.
 | Task | Notes | Owner |
 | --- | --- | --- |
 | Align any future checkout with the proposed tiers. | Landing page labels them proposed: free check, Plus $24 / month or $199 / year, Mastery (ESA) $399, Microschool $120 / seat. Nothing charges a card. | Jamie |
-| Replace `prisma db push` with a reviewed migration history. | Before any real family data. Beacon Math README. | Open |
-| Teacher pass on every child-facing explanation. | Beacon Math README. Required before a real pilot. | Open |
+| Replace `prisma db push` with a reviewed migration history. | Before any real family data. Saige README. | Open |
+| Teacher pass on every child-facing explanation. | Saige README. Required before a real pilot. | Open |
 | K–1 practice, after the grades 2–5 map. | Grades 2–5 Florida B.E.S.T. benchmarks are seeded. K–1 practice is later. P0 only runs the K–1 gap probe inside placement. | Open |
-| Email verification, password reset, and a deletion audit. | Beacon Math README. Deletion today removes the rows and does not write a log. | Open |
+| Email verification, password reset, and a deletion audit. | Saige README. Deletion today removes the rows and does not write a log. | Open |
 | Install the Claude GitHub App and the ChatGPT Codex Connector on this repo, limited to the people who will use them. | Needs a repo admin. Steps in [TEAM_ONBOARDING.md](TEAM_ONBOARDING.md). Do this in its own pull request if it adds workflow files. No API keys in git. | Jamie |
 
 ## Later
@@ -29,8 +29,8 @@ Update this file in the same pull request that starts or finishes the work.
 | --- | --- | --- |
 | Bilingual English and Spanish. | **Inferred.** No language toggle or Spanish copy in either app. | Open |
 | Florida ESA packaging and microschool seats. | **Inferred.** The demo portfolio mentions Florida home education evaluation s. 1002.41 only. | Jamie |
-| A fuller diagnostic: two items on borderline skills, stop when the frontier is stable. | Beacon Math README. | Open |
-| Parent-configurable review load, and a way to send a stalled skill back to its prerequisite from the alert. | Beacon Math README. | Open |
-| Optional read-aloud that speaks the same pre-written strings. | Beacon Math README. The demo already has a narration voice picker on mocked audio. | Open |
-| Calibrate item difficulty on real attempts. | The Elo nudge in Beacon Math does not drive mastery. | Open |
-| Production headers, backup, and a screen-reader pass on the child player. | Beacon Math README. | Open |
+| A fuller diagnostic: two items on borderline skills, stop when the frontier is stable. | Saige README. | Open |
+| Parent-configurable review load, and a way to send a stalled skill back to its prerequisite from the alert. | Saige README. | Open |
+| Optional read-aloud that speaks the same pre-written strings. | Saige README. The demo already has a narration voice picker on mocked audio. | Open |
+| Calibrate item difficulty on real attempts. | The Elo nudge in Saige does not drive mastery. | Open |
+| Production headers, backup, and a screen-reader pass on the child player. | Saige README. | Open |
